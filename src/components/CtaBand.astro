@@ -1,0 +1,28 @@
+---
+// Yellow "ready to book?" strip used at the bottom of most pages
+import { site, phoneHref, money } from '../config/site.js';
+interface Props { heading?: string }
+const { heading = site.prelaunch ? `Launching ${site.launchDate}` : 'Ready for a dumpster?' } = Astro.props;
+---
+<section class="section yellow cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>{heading}</h2>
+      <p class="cta-sub">
+        {site.prelaunch
+          ? `Join the waitlist and get ${money(site.offers.launchDiscount)} off your first rental.`
+          : 'Send a booking request online or give us a call.'}
+      </p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="/book/">{site.prelaunch ? 'Reserve your spot' : 'Book a dumpster'}</a>
+      <a class="btn btn-outline" href={phoneHref}>Call {site.phone}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-inner { display: grid; gap: 20px; align-items: center; }
+  .cta-band h2 { margin-bottom: .2em; }
+  .cta-sub { font-weight: 600; margin: 0; }
+  @media (min-width: 860px) { .cta-inner { grid-template-columns: 1fr auto; } }
+</style>

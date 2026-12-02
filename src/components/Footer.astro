@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { site, phoneHref, townPages } from '../config/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid cols-4">
+    <div>
+      <Logo variant="mark" height={72} />
+      <p class="muted small" style="margin-top:14px">{site.tagline}. Based in {site.city}, {site.state}.</p>
+    </div>
+    <div>
+      <h2 class="fh">Contact</h2>
+      <ul class="fl">
+        <li><a href={phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li class="muted">{site.city}, {site.state}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">Towns we serve</h2>
+      <ul class="fl">
+        {townPages.map((t) => <li><a href={`/service-area/${t.slug}/`}>{t.name}</a></li>)}
+        <li><a href="/service-area/">Lake Murray &amp; Lake Texoma</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">Info</h2>
+      <ul class="fl">
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/book/">{site.prelaunch ? 'Join the waitlist' : 'Book a dumpster'}</a></li>
+        <li><a href="/contractors/">Contractors</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/rental-terms/">Rental terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal muted">© {year} {site.name}. {site.domain}</div>
+</footer>
+<style>
+  .site-footer { border-top: 4px solid var(--yellow); padding: 48px 0 28px; background: #070707; }
+  .fh { font-size: 1.15rem; letter-spacing: .1em; color: var(--yellow); margin-bottom: 12px; }
+  .fl { list-style: none; padding: 0; margin: 0; }
+  .fl li { margin-bottom: 8px; }
+  .fl a { color: var(--white); text-decoration: none; display: inline-block; padding: 2px 0; }
+  .fl a:hover { color: var(--yellow); text-decoration: underline; }
+  .small { font-size: .95rem; }
+  .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .9rem; }
+</style>

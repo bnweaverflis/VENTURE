@@ -1,0 +1,51 @@
+---
+// FAQ PAGE. Edit questions in src/config/faq.js
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { site, phoneHref } from '../config/site.js';
+import { faqs, plain } from '../config/faq.js';
+
+// Group questions by topic, keeping the order they're written in faq.js
+const topics = [...new Set(faqs.map((f) => f.topic))];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+};
+---
+<Base
+  title="Dumpster Rental FAQ | Sizes, Weight, What's Allowed | Venture Environmental"
+  description="Answers about our 15-yard roll-off dumpster: size, weight limits, what you can't throw away, rental length, driveway protection, payment and delivery."
+  schema={faqSchema}
+>
+  <PageHero title="FAQ" eyebrow="Straight answers" crumbs={[{ href: '/faq/', label: 'FAQ' }]}>
+    <p class="lead">Don't see your question? Call <a href={phoneHref}>{site.phone}</a>.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <nav class="topics" aria-label="FAQ topics">
+        {topics.map((t) => <a href={`#${t.toLowerCase().replace(/\W+/g, '-')}`}>{t}</a>)}
+      </nav>
+      {topics.map((t) => (
+        <div class="topic" id={t.toLowerCase().replace(/\W+/g, '-')}>
+          <h2>{t}</h2>
+          <Faq items={faqs.filter((f) => f.topic === t)} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .topics a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--white); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .topics a:hover { border-color: var(--yellow); color: var(--yellow); }
+  .topic { margin-bottom: 40px; scroll-margin-top: 90px; }
+  .topic h2 { font-size: 2rem; color: var(--yellow); margin-bottom: .2em; }
+</style>

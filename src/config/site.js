@@ -1,0 +1,175 @@
+// =====================================================================
+//  VENTURE ENVIRONMENTAL — SITE SETTINGS
+//  ---------------------------------------------------------------------
+//  This is the ONE file to edit for prices, fees, phone, email, towns,
+//  the form endpoint and pre-launch mode. Every page reads from here.
+//
+//  Editing tips:
+//   • Keep the quotes around text:  phone: '580-555-1234',
+//   • Numbers have no quotes or $:   price: 350,
+//   • Keep the comma at the end of each line.
+//   • After saving, the site rebuilds automatically (on Netlify/Vercel
+//     when you push; locally if `npm run dev` is running).
+// =====================================================================
+
+export const site = {
+  // ---------------------------------------------------------------
+  // LAUNCH SWITCH
+  // true  = Book page shows the waitlist ("Launching February 2027").
+  // false = Book page shows the full booking request form with prices.
+  // ---------------------------------------------------------------
+  prelaunch: true,
+  launchDate: 'February 2027',
+
+  // Rental terms page: true = shows a DRAFT banner and hides the page from
+  // Google. Set to false once a lawyer has reviewed the terms.
+  termsDraft: true,
+
+  // ---------------------------------------------------------------
+  // FORMS
+  // All forms (booking, waitlist, contractors) send to this address.
+  // Formspree: create a form at https://formspree.io, then paste its
+  // endpoint here, e.g. 'https://formspree.io/f/abcdwxyz'.
+  // Leave as '' to disable sending (the form will show a warning).
+  // ---------------------------------------------------------------
+  formEndpoint: '',
+
+  // ---------------------------------------------------------------
+  // BUSINESS & CONTACT
+  // ---------------------------------------------------------------
+  name: 'Venture Environmental',
+  shortName: 'Venture',
+  tagline: 'Roll-off dumpster rentals in southern Oklahoma',
+  domain: 'RentVenture.com',
+  url: 'https://rentventure.com', // no trailing slash
+  phone: '580-XXX-XXXX', // PLACEHOLDER — change to the real number
+  email: 'hello@rentventure.com', // PLACEHOLDER — change to the real inbox
+  city: 'Springer',
+  state: 'OK',
+  counties: ['Carter', 'Love', 'Murray'],
+
+  // ---------------------------------------------------------------
+  // LOGO
+  // Drop the logo files into  public/assets/logo/  and put the file
+  // names here. Until a file exists, a plain text wordmark is shown.
+  //   header: used in the top bar (wide/horizontal logo works best)
+  //   mark:   square version (pelican), used in the footer
+  // ---------------------------------------------------------------
+  logo: {
+    header: '/assets/logo/logo-horizontal.svg',
+    mark: '/assets/logo/logo-mark.svg',
+    alt: 'Venture Environmental',
+  },
+
+  // ---------------------------------------------------------------
+  // THE DUMPSTER
+  // ---------------------------------------------------------------
+  dumpster: {
+    size: '15-yard',
+    lengthFt: 12,
+    widthFt: 7,
+    heightFt: 5,
+    doors: 'rear barn doors',
+  },
+
+  // ---------------------------------------------------------------
+  // PRICES (all in dollars). `id` is used by the booking form —
+  // don't change ids, but change anything else freely.
+  // ---------------------------------------------------------------
+  rentals: [
+    { id: '3day', label: '3 days', days: 3, price: 275, tonsIncluded: 2 },
+    { id: '7day', label: '7 days', days: 7, price: 350, tonsIncluded: 2, standard: true },
+    { id: '14day', label: '14 days', days: 14, price: 425, tonsIncluded: 2 },
+    { id: 'roofing', label: 'Roofing (7 days)', days: 7, price: 425, tonsIncluded: 3, note: 'For shingle tear-offs' },
+  ],
+
+  fees: {
+    extraDay: 10, // per day past your rental period
+    overweightPerTon: 65, // per ton over the included weight, prorated
+    tripFee: 75, // if we can't place the can when we arrive
+    prohibitedItem: 50, // plus actual disposal cost
+    sameDay: 50, // same-day delivery, when available
+    zone2: 50, // added delivery charge for Zone 2 towns
+  },
+
+  // Launch offers
+  offers: {
+    launchDiscount: 50, // $ off first rental for waitlist sign-ups and contractors
+    contractorDiscount: 25, // $ off each rental after a contractor's first 3
+    contractorDiscountAfter: 3,
+  },
+
+  // ---------------------------------------------------------------
+  // SERVICE AREA
+  // zone: 1 = base price, 2 = base price + fees.zone2
+  // page: true creates a page at /service-area/<slug>/
+  //       (the text for each town page lives in src/config/towns.js)
+  // ---------------------------------------------------------------
+  zone1Description: 'Within about 25 miles of Springer',
+  zone2Description: 'Farther out and lake areas',
+  towns: [
+    { name: 'Ardmore', slug: 'ardmore', county: 'Carter', zone: 1, page: true },
+    { name: 'Springer', slug: 'springer', county: 'Carter', zone: 1, page: true },
+    { name: 'Lone Grove', slug: 'lone-grove', county: 'Carter', zone: 1, page: true },
+    { name: 'Davis', slug: 'davis', county: 'Murray', zone: 1, page: true },
+    { name: 'Marietta', slug: 'marietta', county: 'Love', zone: 2, page: true },
+    { name: 'Thackerville', slug: 'thackerville', county: 'Love', zone: 2, page: true },
+    { name: 'Sulphur', slug: 'sulphur', county: 'Murray', zone: 2, page: true },
+    { name: 'Lake Murray area', slug: 'lake-murray', county: null, zone: 2, page: false },
+    { name: 'Lake Texoma area', slug: 'lake-texoma', county: null, zone: 2, page: false },
+  ],
+
+  // ---------------------------------------------------------------
+  // WHAT CAN'T GO IN THE DUMPSTER
+  // ---------------------------------------------------------------
+  prohibited: [
+    'Concrete',
+    'Brick',
+    'Rock',
+    'Dirt',
+    'Gravel',
+    'Sand',
+    'Asphalt',
+    'Tires',
+    'Paint',
+    'Chemicals',
+    'Batteries',
+    'Oil',
+    'Fuel',
+    'Hazardous waste',
+    'Appliances with refrigerant (fridges, freezers, AC units)',
+  ],
+  shinglesNote: 'Shingles are allowed, up to the fill line.',
+
+  // ---------------------------------------------------------------
+  // OUR PROMISES (shown on the home page)
+  // ---------------------------------------------------------------
+  promises: [
+    { title: 'Posted prices', text: 'Every rental price and every fee is posted on this site, with the exact dollar amount.' },
+    { title: 'No surprise fees', text: 'If a fee could apply to you, you can read about it before you book. Nothing gets added that isn\'t listed.' },
+    { title: 'On-time delivery windows', text: 'You get a delivery window, and we show up inside it.' },
+    { title: 'Text updates', text: 'We text you when the truck is on the way.' },
+    { title: 'Clean cans', text: 'Our dumpsters show up clean, not caked with the last job.' },
+    { title: 'Driveway protection', text: 'We set boards under the can to help protect your driveway.' },
+  ],
+};
+
+// ---------------------------------------------------------------------
+// Helpers used by the pages. You don't need to edit below this line.
+// ---------------------------------------------------------------------
+
+/** Phone formatted for tap-to-call links, e.g. "tel:+15805551234" */
+export const phoneHref = 'tel:+1' + site.phone.replace(/\D/g, '');
+
+/** True while the phone number is still the 580-XXX-XXXX placeholder */
+export const phoneIsPlaceholder = /x/i.test(site.phone);
+
+/** "$350" */
+export const money = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+export const standardRental = site.rentals.find((r) => r.standard) || site.rentals[0];
+export const lowestPrice = Math.min(...site.rentals.map((r) => r.price));
+export const highestPrice = Math.max(...site.rentals.map((r) => r.price));
+export const zone1Towns = site.towns.filter((t) => t.zone === 1);
+export const zone2Towns = site.towns.filter((t) => t.zone === 2);
+export const townPages = site.towns.filter((t) => t.page);

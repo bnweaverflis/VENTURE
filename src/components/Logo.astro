@@ -1,0 +1,26 @@
+---
+// Shows the real logo file if it's in public/assets/logo/.
+// If the file isn't there yet, shows a plain text wordmark instead.
+// File names are set in src/config/site.js  ->  logo
+import fs from 'node:fs';
+import path from 'node:path';
+import { site } from '../config/site.js';
+
+interface Props { variant?: 'header' | 'mark'; class?: string; height?: number }
+const { variant = 'header', class: cls = '', height = 44 } = Astro.props;
+const src = variant === 'mark' ? site.logo.mark : site.logo.header;
+const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
+---
+{exists ? (
+  <img src={src} alt={site.logo.alt} height={height} class={`logo-img ${cls}`} style={`height:${height}px;width:auto`} decoding="async" />
+) : (
+  <span class={`wordmark ${cls}`}>
+    <span class="wm-1">Venture</span> <span class="wm-2">Environmental</span>
+  </span>
+)}
+<style>
+  /* Fallback text wordmark — replaced automatically once logo files are added */
+  .wordmark { display: inline-flex; flex-direction: column; line-height: .9; font-family: var(--font-head); font-weight: 800; text-transform: uppercase; }
+  .wm-1 { font-size: 1.75rem; color: var(--white); letter-spacing: .02em; }
+  .wm-2 { font-size: .78rem; color: var(--yellow); letter-spacing: .22em; }
+</style>

@@ -1,0 +1,85 @@
+---
+import Logo from './Logo.astro';
+import { site, phoneHref } from '../config/site.js';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const bookLabel = site.prelaunch ? 'Join waitlist' : 'Book a dumpster';
+// Main menu. Add or reorder links here.
+const nav = [
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/book/', label: site.prelaunch ? 'Waitlist' : 'Book' },
+  { href: '/contractors/', label: 'Contractors' },
+  { href: '/service-area/', label: 'Service Area' },
+  { href: '/faq/', label: 'FAQ' },
+];
+const isActive = (href) => path === href.replace(/\/$/, '') || path.startsWith(href.replace(/\/$/, '') + '/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand"><Logo variant="header" /></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-cta">
+        <a class="phone" href={phoneHref}>{site.phone}</a>
+        <a class="btn btn-primary" href="/book/">{bookLabel}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Opens/closes the menu on phones
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('open', !open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+      (btn as HTMLElement)?.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(11,11,11,.96); border-bottom: 1px solid var(--line); backdrop-filter: saturate(140%) blur(6px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; }
+  .menu-btn { width: 48px; height: 48px; background: none; border: 0; display: grid; place-items: center; cursor: pointer; }
+  .burger, .burger::before, .burger::after { display: block; width: 26px; height: 3px; background: var(--white); border-radius: 2px; position: relative; transition: .2s; }
+  .burger::before, .burger::after { content: ''; position: absolute; left: 0; }
+  .burger::before { top: -8px; } .burger::after { top: 8px; }
+  .menu-btn[aria-expanded='true'] .burger { background: transparent; }
+  .menu-btn[aria-expanded='true'] .burger::before { top: 0; transform: rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .burger::after { top: 0; transform: rotate(-45deg); }
+
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--black); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 20px; }
+  .nav.open { display: block; }
+  .nav ul { list-style: none; margin: 0; padding: 0; }
+  .nav li a { display: block; padding: 14px 0; font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .nav li a[aria-current='page'] { color: var(--yellow); }
+  .nav-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .phone { font-weight: 700; color: var(--white); text-decoration: none; font-size: 1.1rem; }
+
+  @media (min-width: 980px) {
+    .menu-btn { display: none; }
+    .nav { display: flex !important; position: static; padding: 0; border: 0; background: none; align-items: center; gap: 24px; }
+    .nav ul { display: flex; gap: 22px; }
+    .nav li a { padding: 6px 0; font-size: 1.15rem; border: 0; border-bottom: 3px solid transparent; letter-spacing: .04em; }
+    .nav li a:hover { color: var(--yellow); }
+    .nav li a[aria-current='page'] { border-bottom-color: var(--yellow); color: var(--white); }
+    .nav-cta { flex-direction: row; align-items: center; margin: 0; gap: 18px; }
+    .nav-cta .btn { min-height: 44px; font-size: 1.1rem; padding: 10px 18px; }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+// Wraps every page: <head> tags (title, description, Open Graph, schema),
+// header, footer and the phone-only Call/Book bar.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site, phoneIsPlaceholder, lowestPrice, highestPrice } from '../config/site.js';
+
+interface Props {
+  title: string; // shown in the browser tab and Google results
+  description: string; // Google snippet, about 150 characters
+  noindex?: boolean; // true = ask search engines not to list this page
+  ogImage?: string;
+  schema?: object | object[]; // extra JSON-LD for this page (e.g. FAQ)
+}
+const { title, description, noindex = false, ogImage = '/images/og-image.png', schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogUrl = new URL(ogImage, site.url).href;
+
+// LocalBusiness structured data: helps Google show the business correctly.
+// The phone number is left out while it's still the placeholder.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': site.url + '/#business',
+  name: site.name,
+  description: `${site.tagline}. 15-yard roll-off dumpsters for homeowners and contractors in Carter, Love and Murray counties.`,
+  url: site.url,
+  ...(phoneIsPlaceholder ? {} : { telephone: '+1-' + site.phone }),
+  email: site.email,
+  image: new URL('/images/og-image.png', site.url).href,
+  priceRange: `$${lowestPrice}-$${highestPrice}`,
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.state, addressCountry: 'US' },
+  areaServed: [
+    ...site.counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Oklahoma` })),
+    ...site.towns.filter((t) => t.page).map((t) => ({ '@type': 'City', name: `${t.name}, Oklahoma` })),
+    ...site.towns.filter((t) => !t.page).map((t) => ({ '@type': 'Place', name: `${t.name}, Oklahoma` })),
+  ],
+  makesOffer: site.rentals.map((r) => ({
+    '@type': 'Offer',
+    name: `15-yard roll-off dumpster, ${r.label}`,
+    price: r.price,
+    priceCurrency: 'USD',
+  })),
+};
+const schemas = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0B0B0B" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Barlow Condensed 800 (headings) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without blocking the page: text appears immediately, then switches to the brand fonts -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;600;700&display=swap" /></noscript>
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+  </body>
+</html>

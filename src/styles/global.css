@@ -1,0 +1,535 @@
+/* =====================================================================
+   Venture Environmental — site styles
+   Brand colors live in the :root block below. Change them there and
+   they update everywhere.
+   ===================================================================== */
+
+:root {
+  --black: #0b0b0b; /* dominant background */
+  --ink: #141414; /* slightly lighter black for cards */
+  --line: #2a2a2a; /* borders on dark */
+  --yellow: #e6ff00; /* main accent — use ON BLACK only (fails contrast on white) */
+  --pink: #ff3d8b; /* small accents only */
+  --white: #ffffff;
+  --muted: #b9b9b9; /* secondary text on black (9.9:1) */
+  --paper: #f5f5f2; /* light section background */
+  --text-dark: #0b0b0b;
+  --muted-dark: #4a4a4a; /* secondary text on light (8.6:1) */
+
+  --font-head: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 10px;
+  --wrap: 1120px;
+  --gutter: 20px;
+  --mobilebar-h: 64px;
+}
+
+/* anything marked hidden stays hidden, whatever other styles say */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* room for the sticky Call/Book bar on phones */
+  padding-bottom: calc(var(--mobilebar-h) + env(safe-area-inset-bottom));
+}
+@media (min-width: 860px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: clamp(2.6rem, 10vw, 4.75rem);
+}
+h2 {
+  font-size: clamp(2rem, 6.5vw, 3rem);
+}
+h3 {
+  font-size: 1.6rem;
+}
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--yellow);
+  text-underline-offset: 3px;
+}
+.light a {
+  color: var(--text-dark);
+}
+
+/* Keyboard focus: always visible, high contrast */
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--yellow);
+  color: var(--black);
+  padding: 10px 16px;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section {
+  padding: 64px 0;
+}
+.section.tight {
+  padding: 40px 0;
+}
+.section + .section:not(.light):not(.yellow) {
+  border-top: 1px solid var(--line);
+}
+.light {
+  background: var(--paper);
+  color: var(--text-dark);
+}
+.yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.yellow a {
+  color: var(--black);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+  color: var(--yellow);
+  margin-bottom: 10px;
+}
+.light .eyebrow {
+  color: var(--text-dark);
+  border-left: 4px solid var(--pink);
+  padding-left: 8px;
+}
+.lead {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 44em;
+}
+.light .lead,
+.light .muted {
+  color: var(--muted-dark);
+}
+.muted {
+  color: var(--muted);
+}
+.hl {
+  color: var(--yellow);
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 700px) {
+  .grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 980px) {
+  .grid.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 700px) and (max-width: 979px) {
+  .grid.cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.light .card {
+  background: var(--white);
+  border-color: #dcdcd6;
+}
+.card h3 {
+  margin-bottom: 0.35em;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-primary {
+  background: var(--yellow);
+  color: var(--black) !important;
+}
+.btn-primary:hover {
+  background: #f2ff66;
+}
+.btn-outline {
+  border-color: var(--white);
+  color: var(--white) !important;
+  background: transparent;
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.light .btn-outline,
+.yellow .btn-outline {
+  border-color: var(--black);
+  color: var(--black) !important;
+}
+.btn-dark {
+  background: var(--black);
+  color: var(--yellow) !important;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-row .btn {
+  flex: 1 1 200px;
+}
+@media (min-width: 700px) {
+  .btn-row .btn {
+    flex: 0 0 auto;
+  }
+}
+
+/* ---------- small pieces ---------- */
+.tag {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.checklist,
+.xlist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1em;
+}
+.checklist li,
+.xlist li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 8px;
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 14px;
+  height: 8px;
+  border-left: 3px solid var(--yellow);
+  border-bottom: 3px solid var(--yellow);
+  transform: rotate(-45deg);
+}
+.light .checklist li::before {
+  border-color: var(--text-dark);
+}
+.xlist li::before {
+  content: '×';
+  position: absolute;
+  left: 2px;
+  top: -0.1em;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--pink);
+}
+.light .xlist li::before {
+  color: #c4004f; /* darker pink for contrast on light */
+}
+
+.notice {
+  border-left: 5px solid var(--pink);
+  background: var(--ink);
+  padding: 16px 18px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.light .notice {
+  background: #fff;
+}
+
+/* page hero used on inner pages */
+.page-hero {
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(230, 255, 0, 0.06), transparent 70%),
+    var(--black);
+}
+.page-hero h1 {
+  font-size: clamp(2.4rem, 9vw, 4rem);
+}
+.breadcrumbs {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.breadcrumbs a {
+  color: var(--muted);
+}
+
+/* ---------- tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table.prices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+table.prices th,
+table.prices td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.prices thead th {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--yellow);
+  font-size: 1rem;
+  border-bottom: 2px solid var(--yellow);
+}
+table.prices td.num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+.light table.prices th,
+.light table.prices td {
+  border-color: #dcdcd6;
+}
+.light table.prices thead th {
+  color: var(--text-dark);
+  border-bottom-color: var(--text-dark);
+}
+
+/* ---------- forms ---------- */
+.form {
+  display: grid;
+  gap: 18px;
+}
+.form .row {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 640px) {
+  .form .row.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.field label,
+.field legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field .hint {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.req {
+  color: var(--pink);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1rem; /* 16px+ prevents iOS zoom */
+  color: var(--white);
+  background: var(--ink);
+  border: 2px solid #3a3a3a;
+  border-radius: 8px;
+}
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--yellow);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(230, 255, 0, 0.25);
+}
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--pink);
+}
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--yellow) 50%),
+    linear-gradient(135deg, var(--yellow) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 2px solid #3a3a3a;
+  border-radius: 8px;
+  background: var(--ink);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.choice input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin-top: 3px;
+  accent-color: var(--yellow);
+  flex: none;
+}
+.choice:has(input:checked) {
+  border-color: var(--yellow);
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+} /* spam trap field, hidden from people */
+
+.form-status {
+  padding: 16px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.form-status[hidden] {
+  display: none;
+}
+.form-status.ok {
+  background: var(--yellow);
+  color: var(--black);
+}
+.form-status.err {
+  background: #2a0b17;
+  border: 2px solid var(--pink);
+  color: var(--white);
+}
+.form-status.ok a {
+  color: var(--black);
+}

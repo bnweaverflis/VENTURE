@@ -1,0 +1,23 @@
+---
+// Renders FAQ items as accessible open/close <details> blocks
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((it) => (
+    <details>
+      <summary>{it.q}</summary>
+      <div class="ans" set:html={it.a} />
+    </details>
+  ))}
+</div>
+<style>
+  .faq details { border-bottom: 1px solid var(--line); }
+  :global(.light) .faq details { border-color: #dcdcd6; }
+  .faq summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative; font-weight: 700; font-size: 1.1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 800 1.8rem var(--font-head); color: var(--pink); }
+  .faq details[open] summary::after { content: '–'; }
+  .ans { padding: 0 0 18px; }
+  .ans :global(p:last-child) { margin-bottom: 0; }
+</style>

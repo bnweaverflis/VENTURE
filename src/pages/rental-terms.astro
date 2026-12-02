@@ -1,0 +1,82 @@
+---
+// RENTAL TERMS (DRAFT, needs legal review before launch)
+// Anything inside <mark class="tbd"> is a decision you still need to make.
+// When a lawyer has reviewed this page, set termsDraft: false in site.js.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, money } from '../config/site.js';
+const f = site.fees;
+const roofing = site.rentals.find((r) => r.id === 'roofing');
+---
+<Base
+  title="Rental Terms | Venture Environmental"
+  description="Rental terms for Venture Environmental roll-off dumpsters: prohibited items, weight limits and overage, extra days, trip fee, damage and cancellation."
+  noindex={site.termsDraft}
+>
+  <PageHero title="Rental terms" eyebrow="The fine print, in plain English" crumbs={[{ href: '/rental-terms/', label: 'Rental terms' }]} />
+
+  <section class="section">
+    <div class="wrap narrow terms">
+      {site.termsDraft && (
+        <div class="draft" role="note">
+          <strong>DRAFT: for legal review.</strong> These terms have not been reviewed by an attorney and are not final.
+          Highlighted items are still being decided.
+        </div>
+      )}
+
+      <h2 id="rental">1. The rental</h2>
+      <p>You're renting one {site.dumpster.size} roll-off dumpster ({site.dumpster.lengthFt}' L × {site.dumpster.widthFt}' W × {site.dumpster.heightFt}' H) from {site.name} for the rental period you choose:</p>
+      <ul>
+        {site.rentals.map((r) => <li>{r.label}: {money(r.price)}, {r.tonsIncluded} tons included</li>)}
+      </ul>
+      <p>Delivery to Zone 2 towns ({site.towns.filter((t) => t.zone === 2).map((t) => t.name).join(', ')}) adds {money(f.zone2)}. Same-day delivery, when available, adds {money(f.sameDay)}.</p>
+      <p>The rental period starts on the delivery day. <mark class="tbd">[To decide: does the delivery day count as day 1? When does the period end: at the pickup request or the pickup itself?]</mark></p>
+
+      <h2 id="extra-days">2. Extra days</h2>
+      <p>If you keep the dumpster past your rental period, each extra day is {money(f.extraDay)}.</p>
+
+      <h2 id="prohibited">3. Prohibited items</h2>
+      <p>These items may not be placed in the dumpster:</p>
+      <ul class="cols">{site.prohibited.map((p) => <li>{p}</li>)}</ul>
+      <p>{site.shinglesNote}</p>
+      <p>If prohibited items are found in the dumpster, you'll be charged {money(f.prohibitedItem)} plus the actual cost to dispose of them. <mark class="tbd">[To decide: will items be removed and returned, or disposed of? Will you send photos as proof?]</mark></p>
+
+      <h2 id="weight">4. Weight and overage</h2>
+      <p>Each rental includes the weight listed above ({site.rentals[0].tonsIncluded} tons for standard rentals, {roofing.tonsIncluded} tons for the roofing rental). Weight over that amount is billed at {money(f.overweightPerTon)} per ton, prorated to the actual weight. You will receive a copy of the scale ticket.</p>
+
+      <h2 id="loading">5. Loading</h2>
+      <p>Don't load past the fill line. Spread the weight evenly. <mark class="tbd">[Suggested:]</mark> We may refuse to haul an overloaded or unsafe dumpster until it's corrected. <mark class="tbd">[To decide: any fee if a can must be unloaded or a second trip is needed?]</mark></p>
+
+      <h2 id="placement">6. Placement and trip fee</h2>
+      <p>You're responsible for choosing a placement spot that is clear, reachable by our truck, and allowed by your HOA or city. We set boards under the dumpster to help protect driveways.</p>
+      <p>If we can't place or pick up the dumpster when we arrive (for example, the spot is blocked or unsafe), a {money(f.tripFee)} trip fee applies.</p>
+      <p><mark class="tbd">[To decide: responsibility for damage to driveways, lawns, curbs or buried lines (septic, sprinkler, utilities) when the customer chooses the spot. Attorney to advise.]</mark></p>
+
+      <h2 id="damage">7. Damage to the dumpster</h2>
+      <p><mark class="tbd">[Suggested starting point for attorney review:]</mark> You're responsible for damage to the dumpster beyond normal wear while it's in your care. <mark class="tbd">[To decide: what counts as damage, and how it is assessed and billed.]</mark></p>
+
+      <h2 id="cancellation">8. Cancellation and changes</h2>
+      <p><mark class="tbd">[To decide: how much notice is needed to cancel or reschedule, and whether any fee applies.]</mark></p>
+
+      <h2 id="payment">9. Payment</h2>
+      <p>Online payment is not yet available. We'll confirm how to pay when we confirm your booking. Contractors may qualify for monthly billing after a few rentals. <mark class="tbd">[To decide: when payment is due, accepted methods, and when overage/extra-day charges are billed.]</mark></p>
+
+      <h2 id="offers">10. Discounts</h2>
+      <p>Waitlist sign-ups and contractors get {money(site.offers.launchDiscount)} off their first rental. Contractors get {money(site.offers.contractorDiscount)} off each rental after their first {site.offers.contractorDiscountAfter}. <mark class="tbd">[To decide: can discounts be combined? Expiration date?]</mark></p>
+
+      <h2 id="contact">11. Contact</h2>
+      <p>{site.name}, {site.city}, {site.state}. Phone {site.phone}. Email {site.email}.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .draft { background: var(--pink); color: var(--black); padding: 16px 18px; border-radius: var(--radius); margin-bottom: 32px; font-weight: 600; }
+  .terms h2 { font-size: 1.9rem; margin-top: 1.6em; scroll-margin-top: 90px; }
+  .terms h2:first-of-type { margin-top: 0; }
+  .terms ul { padding-left: 22px; }
+  .terms li { margin-bottom: 4px; }
+  @media (min-width: 640px) { .cols { columns: 2; } }
+  mark.tbd { background: #2a0b17; color: #ffc2d9; border: 1px dashed var(--pink); padding: 1px 4px; border-radius: 4px; }
+</style>

@@ -1,0 +1,65 @@
+---
+// SERVICE AREA OVERVIEW. Towns and zones come from src/config/site.js
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site, money, phoneHref, zone1Towns, zone2Towns } from '../../config/site.js';
+const countyOf = (t) => (t.county ? `${t.county} County` : '');
+---
+<Base
+  title="Service Area | Dumpster Rental in Carter, Love & Murray Counties | Venture Environmental"
+  description="Venture Environmental delivers 15-yard roll-off dumpsters to Ardmore, Springer, Lone Grove, Davis, Marietta, Thackerville, Sulphur, and the Lake Murray and Lake Texoma areas."
+>
+  <PageHero title="Service area" eyebrow="Carter · Love · Murray counties" crumbs={[{ href: '/service-area/', label: 'Service Area' }]}>
+    <p class="lead">We're based in {site.city} and deliver across southern Oklahoma. Your price depends on which zone you're in.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid cols-2">
+      <div class="card zone">
+        <span class="eyebrow">Zone 1</span>
+        <h2>Base price</h2>
+        <p class="muted">{site.zone1Description}. No added delivery charge.</p>
+        <ul class="zlist">
+          {zone1Towns.map((t) => (
+            <li>{t.page ? <a href={`/service-area/${t.slug}/`}>{t.name}</a> : t.name}<span class="muted"> {countyOf(t)}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="card zone">
+        <span class="eyebrow">Zone 2</span>
+        <h2>+{money(site.fees.zone2)} delivery</h2>
+        <p class="muted">{site.zone2Description}.</p>
+        <ul class="zlist">
+          {zone2Towns.map((t) => (
+            <li>{t.page ? <a href={`/service-area/${t.slug}/`}>{t.name}</a> : t.name}<span class="muted"> {countyOf(t)}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap narrow">
+      <h2>Lake Murray &amp; Lake Texoma areas</h2>
+      <p>
+        We deliver to homes, cabins and lake houses around Lake Murray and Lake Texoma. Both are in Zone 2, which adds {money(site.fees.zone2)} for delivery.
+        Lake roads can be narrow, steep or gated, so please tell us about access when you book: gate codes, tight turns, low branches, or soft ground.
+      </p>
+      <h2 style="margin-top:36px">Not on the list?</h2>
+      <p>If you're near our service area but don't see your town, call <a href={phoneHref}>{site.phone}</a> or choose "Somewhere else" on the booking form, and we'll let you know if we can get there and what it costs.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .zone h2 { font-size: 2.2rem; }
+  .zlist { list-style: none; padding: 0; margin: 0; }
+  .zlist li { padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; font-size: 1.1rem; }
+  .zlist a { color: var(--white); }
+  .zlist a:hover { color: var(--yellow); }
+  .zlist .muted { font-weight: 400; font-size: .95rem; }
+  .narrow { max-width: 820px; }
+</style>

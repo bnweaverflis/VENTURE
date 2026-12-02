@@ -1,0 +1,102 @@
+---
+// ONE PAGE PER TOWN, e.g. /service-area/ardmore/
+// Which towns get a page: site.js -> towns (page: true)
+// The words on each page: src/config/towns.js
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import DumpsterGraphic from '../../components/DumpsterGraphic.astro';
+import { site, money, phoneHref, townPages } from '../../config/site.js';
+import { townContent } from '../../config/towns.js';
+
+export function getStaticPaths() {
+  return townPages.map((town) => ({ params: { town: town.slug }, props: { town } }));
+}
+
+const { town } = Astro.props;
+const c = townContent[town.slug];
+if (!c) throw new Error(`Missing text for "${town.slug}" in src/config/towns.js`);
+
+const zoneFee = town.zone === 2 ? site.fees.zone2 : 0;
+const nearby = (c.nearby || []).map((s) => townPages.find((t) => t.slug === s)).filter(Boolean);
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Service Area', item: site.url + '/service-area/' },
+    { '@type': 'ListItem', position: 3, name: town.name, item: `${site.url}/service-area/${town.slug}/` },
+  ],
+};
+---
+<Base title={c.title} description={c.description} schema={breadcrumbSchema}>
+  <PageHero
+    title={`Dumpster rental in ${town.name}, OK`}
+    eyebrow={`${town.county} County · Zone ${town.zone}`}
+    crumbs={[{ href: '/service-area/', label: 'Service Area' }, { href: `/service-area/${town.slug}/`, label: town.name }]}
+  >
+    <p class="lead">{c.intro}</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>{town.name} prices</h2>
+        <div class="table-wrap">
+          <table class="prices">
+            <caption class="sr-only">15-yard dumpster prices delivered to {town.name}</caption>
+            <thead><tr><th scope="col">Rental</th><th scope="col">Delivered to {town.name}</th><th scope="col">Weight</th></tr></thead>
+            <tbody>
+              {site.rentals.map((r) => (
+                <tr><th scope="row">{r.label}</th><td class="num">{money(r.price + zoneFee)}</td><td>{r.tonsIncluded} tons</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:12px">
+          {town.zone === 2
+            ? `Includes the ${money(zoneFee)} Zone 2 delivery charge.`
+            : `${town.name} is in Zone 1, so there's no added delivery charge.`}
+          {' '}Extra days {money(site.fees.extraDay)}/day. <a href="/pricing/">All fees</a>.
+        </p>
+      </div>
+      <div class="can-wrap"><DumpsterGraphic /></div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap grid cols-2">
+      <div>
+        <h2>Good jobs for a 15-yard can</h2>
+        <ul class="checklist">{c.projects.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Tips for {town.name}</h2>
+        <ul class="checklist">{c.tips.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {nearby.length > 0 && (
+    <section class="section tight">
+      <div class="wrap">
+        <h2 class="nearby-h">Nearby towns we serve</h2>
+        <ul class="nearby">
+          {nearby.map((t) => <li><a href={`/service-area/${t.slug}/`}>{t.name}</a></li>)}
+          <li><a href="/service-area/">Full service area</a></li>
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand heading={site.prelaunch ? `Coming to ${town.name} ${site.launchDate}` : `Need a dumpster in ${town.name}?`} />
+</Base>
+
+<style>
+  .two-col { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .two-col { grid-template-columns: 1.2fr 1fr; } }
+  .nearby-h { font-size: 1.8rem; }
+  .nearby { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .nearby a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--white); text-decoration: none; font-weight: 600; }
+  .nearby a:hover { border-color: var(--yellow); color: var(--yellow); }
+</style>
