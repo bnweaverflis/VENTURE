@@ -1,120 +1,82 @@
 ---
 // PRICING PAGE. All numbers come from src/config/site.js
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
+import PageHead from '../components/PageHead.astro';
 import { site, money, standardRental, lowestPrice, zone1Towns, zone2Towns } from '../config/site.js';
 const f = site.fees;
+const d = site.dumpster;
 const roofing = site.rentals.find((r) => r.id === 'roofing');
-const ex = (tons) => money(tons * f.overweightPerTon);
+const over = (tons) => money(tons * f.overweightPerTon);
+const names = (list) => list.map((t) => t.name).join(', ');
 ---
 <Base
   title="Dumpster Rental Prices | 15-Yard Roll-Off from $275 | Venture Environmental"
   description={`Posted prices for 15-yard roll-off dumpster rentals in southern Oklahoma: 3, 7 and 14 days from ${money(lowestPrice)}, 2 tons included. Every fee listed.`}
 >
-  <PageHero title="Pricing" eyebrow="Posted prices. No surprise fees." crumbs={[{ href: '/pricing/', label: 'Pricing' }]}>
-    <p class="lead">One dumpster size, four rental options, and every possible fee written down right here.</p>
-  </PageHero>
+  <PageHead title="Pricing">
+    <p class="lead">One {d.size} dumpster ({d.lengthFt} × {d.widthFt} × {d.heightFt} ft). Delivery is included in Zone 1 towns. Every fee that could apply is listed below.</p>
+  </PageHead>
 
   <section class="section">
-    <div class="wrap">
-      <h2>15-yard roll-off rentals</h2>
-      <div class="table-wrap">
-        <table class="prices">
-          <caption class="sr-only">Rental prices</caption>
-          <thead><tr><th scope="col">Rental</th><th scope="col">Price</th><th scope="col">Weight included</th></tr></thead>
-          <tbody>
-            {site.rentals.map((r) => (
-              <tr>
-                <th scope="row">{r.label}{r.standard && <span class="tag" style="margin-left:8px">Standard</span>}{r.note && <span class="muted row-note">{r.note}</span>}</th>
-                <td class="num">{money(r.price)}</td>
-                <td>{r.tonsIncluded} tons <span class="muted">({(r.tonsIncluded * 2000).toLocaleString()} lbs)</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="muted" style="margin-top:14px">
-        Prices are for Zone 1: {zone1Towns.map((t) => t.name).join(', ')}.
-        Zone 2 ({zone2Towns.map((t) => t.name).join(', ')}) adds {money(f.zone2)} delivery.
+    <div class="wrap narrow">
+      <h2>Rentals</h2>
+      <table class="prices">
+        <caption class="sr-only">Rental prices</caption>
+        <thead><tr><th scope="col">Rental</th><th scope="col">Price</th><th scope="col">Weight included</th></tr></thead>
+        <tbody>
+          {site.rentals.map((r) => (
+            <tr>
+              <th scope="row">{r.label}{r.note && <span class="row-note">{r.note}</span>}</th>
+              <td class="num">{money(r.price)}</td>
+              <td>{r.tonsIncluded} tons <span class="row-note">{(r.tonsIncluded * 2000).toLocaleString()} lbs</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="muted small" style="margin-top:14px">
+        Prices above are for {names(zone1Towns)}. {names(zone2Towns)} add {money(f.zone2)} for delivery.
       </p>
-    </div>
-  </section>
-
-  <section class="section light">
-    <div class="wrap grid cols-2">
-      <div>
-        <span class="eyebrow">What's included</span>
-        <h2>Every rental comes with</h2>
-        <ul class="checklist">
-          <li>A {site.dumpster.size} roll-off, {site.dumpster.lengthFt}' × {site.dumpster.widthFt}' × {site.dumpster.heightFt}', with {site.dumpster.doors}</li>
-          <li>Drop-off and pickup (add {money(f.zone2)} for Zone 2 towns)</li>
-          <li>The included weight shown above</li>
-          <li>Boards under the can to help protect your driveway</li>
-          <li>A delivery window, plus a text when the truck is on the way</li>
-          <li>A clean can</li>
-        </ul>
-      </div>
-      <div>
-        <span class="eyebrow">Other fees</span>
-        <h2>Only if they apply</h2>
-        <div class="table-wrap">
-          <table class="prices">
-            <caption class="sr-only">Additional fees</caption>
-            <tbody>
-              <tr><th scope="row">Zone 2 delivery</th><td class="num">+{money(f.zone2)}</td></tr>
-              <tr><th scope="row">Extra days</th><td class="num">{money(f.extraDay)}<span class="unit">/day</span></td></tr>
-              <tr><th scope="row">Over the included weight <span class="muted row-note">Prorated. Scale ticket provided.</span></th><td class="num">{money(f.overweightPerTon)}<span class="unit">/ton</span></td></tr>
-              <tr><th scope="row">Same-day delivery <span class="muted row-note">When available</span></th><td class="num">+{money(f.sameDay)}</td></tr>
-              <tr><th scope="row">Trip fee <span class="muted row-note">If we can't place the can when we arrive</span></th><td class="num">{money(f.tripFee)}</td></tr>
-              <tr><th scope="row">Prohibited items found <span class="muted row-note">Plus the actual disposal cost</span></th><td class="num">{money(f.prohibitedItem)}</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap narrow">
-      <span class="eyebrow">Weight, in plain English</span>
-      <h2>How the weight limit works</h2>
-      <p>
-        When we pick up your dumpster, the load is weighed and you get the scale ticket. Your rental includes a set amount of weight:
-        <strong>{standardRental.tonsIncluded} tons (4,000 lbs)</strong> for standard rentals and <strong>{roofing.tonsIncluded} tons ({(roofing.tonsIncluded*2000).toLocaleString()} lbs)</strong> for the roofing rental.
-      </p>
-      <p>
-        If your load is under that, you pay nothing extra. If it's over, you pay <strong>{money(f.overweightPerTon)} per ton</strong>, prorated, which means you only pay for the actual extra weight, not a full ton.
-        We give you the scale ticket so you can see the number yourself.
-      </p>
-      <div class="card examples">
-        <h3>Examples (standard rental, {standardRental.tonsIncluded} tons included)</h3>
-        <ul>
-          <li>Load weighs 1.8 tons: <strong>$0 extra</strong></li>
-          <li>Load weighs 2.5 tons: 0.5 ton over = <strong>{ex(0.5)}</strong></li>
-          <li>Load weighs 3.2 tons: 1.2 tons over = <strong>{ex(1.2)}</strong></li>
-        </ul>
-      </div>
-      <h3 style="margin-top:32px">Tips to stay under the limit</h3>
-      <ul class="checklist">
-        <li>Shingles, wet drywall, tile and plaster are heavy. For a roof tear-off, choose the roofing rental with {roofing.tonsIncluded} tons included.</li>
-        <li>Concrete, brick, rock, dirt, gravel, sand and asphalt aren't allowed in the can.</li>
-        <li>Wet debris weighs more than dry. If you can, keep rain off the load.</li>
-        <li>Load to the fill line and no higher.</li>
-      </ul>
-      <p><a href="/rental-terms/">Read the full rental terms</a> · <a href="/faq/">FAQ</a></p>
+      <h2>Other fees</h2>
+      <p class="muted">These only apply if they come up.</p>
+      <table class="prices">
+        <caption class="sr-only">Other fees</caption>
+        <tbody>
+          <tr><th scope="row">Extra days</th><td class="num">{money(f.extraDay)}<span class="unit">/day</span></td></tr>
+          <tr><th scope="row">Over the included weight<span class="row-note">Prorated, with the scale ticket</span></th><td class="num">{money(f.overweightPerTon)}<span class="unit">/ton</span></td></tr>
+          <tr><th scope="row">Same-day delivery<span class="row-note">When available</span></th><td class="num">{money(f.sameDay)}</td></tr>
+          <tr><th scope="row">Trip fee<span class="row-note">If we can't place the dumpster when we arrive</span></th><td class="num">{money(f.tripFee)}</td></tr>
+          <tr><th scope="row">Prohibited items found<span class="row-note">Plus the actual disposal cost</span></th><td class="num">{money(f.prohibitedItem)}</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <CtaBand />
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>How weight works</h2>
+      <p>
+        Standard rentals include {standardRental.tonsIncluded} tons ({(standardRental.tonsIncluded * 2000).toLocaleString()} lbs). The roofing rental includes {roofing.tonsIncluded} tons.
+        After pickup the load is weighed. If it's under the limit, you pay nothing extra. If it's over, you pay {money(f.overweightPerTon)} per ton for the extra weight only, prorated, and you get the scale ticket.
+      </p>
+      <p class="muted">
+        For example, a 7-day rental that weighs 2.5 tons is half a ton over: {over(0.5)}. At 3.2 tons it's 1.2 tons over: {over(1.2)}.
+      </p>
+      <p class="muted">
+        Shingles, wet drywall and tile are heavy, so plan for weight. For roof tear-offs there's a roofing rental with {roofing.tonsIncluded} tons included.
+        Concrete, brick, rock, dirt, gravel, sand and asphalt aren't allowed. <a href="/rental-terms/#prohibited">Full list</a>.
+      </p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn-primary" href="/book/">{site.prelaunch ? 'Join the waitlist' : 'Book a dumpster'}</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .row-note { display: block; font-weight: 400; font-size: .9rem; }
-  .unit { font: 600 .9rem var(--font-body); color: var(--muted); }
-  .light .unit { color: var(--muted-dark); }
-  .narrow { max-width: 820px; }
-  .examples { margin-top: 20px; }
-  .examples ul { margin: 0; padding-left: 20px; }
-  .examples li { margin-bottom: 6px; }
+  .unit { font: 400 .875rem var(--font-body); color: var(--muted); }
 </style>

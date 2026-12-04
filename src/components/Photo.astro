@@ -1,0 +1,23 @@
+---
+// The dumpster photo, in sizes that suit phones and computers.
+// File names and alt text: src/config/site.js -> photo
+import { site } from '../config/site.js';
+interface Props { sizes?: string; eager?: boolean; class?: string }
+const { sizes = '100vw', eager = false, class: cls = '' } = Astro.props;
+const f = site.photo.file;
+---
+<picture>
+  <source type="image/webp" srcset={`${f}-640.webp 640w, ${f}-960.webp 960w, ${f}-1200.webp 1200w`} sizes={sizes} />
+  <img
+    class={cls}
+    src={`${f}-960.jpg`}
+    srcset={`${f}-640.jpg 640w, ${f}-960.jpg 960w, ${f}-1200.jpg 1200w`}
+    sizes={sizes}
+    width={site.photo.width}
+    height={site.photo.height}
+    alt={site.photo.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>

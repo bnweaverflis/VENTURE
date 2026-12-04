@@ -77,28 +77,22 @@ Rules of thumb:
 
 ---
 
-## 3. Add the logo
+## 3. Logo, photo and icons
 
-The logo files weren't in the project when this was built, so the site currently shows a plain text wordmark ("VENTURE / ENVIRONMENTAL") in its place.
+**Logo** (`public/assets/logo/`):
+- `venture-logo-original.jpg` is the original file, kept unchanged.
+- `logo-on-dark.*` is the same logo with the white background removed and "ENVIRONMENTAL" in white, matching the dumpster wrap. The site uses this one.
+- `logo-on-light.*` is the same logo with the white background removed and original colors, for white backgrounds.
 
-1. Copy your logo files into `public/assets/logo/`.
-2. In `src/config/site.js`, set the file names:
-   ```js
-   logo: {
-     header: '/assets/logo/logo-horizontal.svg', // top bar: wide version works best
-     mark:   '/assets/logo/logo-mark.svg',       // footer: square/pelican version
-     alt: 'Venture Environmental',
-   },
-   ```
-   SVG or PNG both work. The site shows the files exactly as supplied, with no redrawing.
-3. Optional: regenerate the social-share image and phone icon so they use the logo:
-   ```bash
-   node tools/make-images.mjs
-   ```
-   (This needs Playwright. If it says it's missing, first run `npm i -D playwright` and then `npx playwright install chromium`.)
-4. Optional: replace `public/favicon.svg` (the browser-tab icon, currently a yellow "V") with a square version of the logo.
+**Photo** (`public/images/`): `dumpster-640/960/1200` in `.webp` and `.jpg` (the browser picks the right size), plus `dumpster-original.jpg`. To swap in a new photo, replace those files using the same names and widths, and update `photo` (width, height, alt text) in `src/config/site.js`.
 
----
+**Share image:** `public/images/og-image.png` is what shows when someone texts or posts a link. After changing the photo or logo, rebuild it:
+```bash
+node tools/make-images.mjs
+```
+(This needs Playwright. If it says it's missing, first run `npm i -D playwright` and then `npx playwright install chromium`.)
+
+**Icons:** `favicon-48.png`, `apple-touch-icon.png` and `icon-512.png` are the full logo centered on black. If you get a square version of the logo (just the V, or the pelican), replace these three files with it at the same sizes.
 
 ## 4. Connect the forms (Formspree)
 
@@ -212,6 +206,6 @@ src/
   layouts/     Base.astro: shared <head>, SEO tags, structured data
   scripts/     forms.js: form sending + live price estimate
   styles/      global.css: colors, fonts, buttons, forms
-public/        files served as-is (logo, favicon, share image)
-tools/         make-images.mjs: regenerates the share image and app icon
+public/        files served as-is (logo, photo, icons, share image)
+tools/         make-images.mjs: regenerates the share image
 ```

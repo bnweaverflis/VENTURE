@@ -4,46 +4,42 @@ import { site, phoneHref, townPages } from '../config/site.js';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="wrap grid cols-4">
-    <div>
-      <Logo variant="mark" height={72} />
-      <p class="muted small" style="margin-top:14px">{site.tagline}. Based in {site.city}, {site.state}.</p>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <Logo height={56} />
+        <p class="muted small addr">{site.city}, {site.state} · Serving Carter, Love and Murray counties</p>
+      </div>
+      <div class="contact">
+        <a href={phoneHref}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
     </div>
-    <div>
-      <h2 class="fh">Contact</h2>
-      <ul class="fl">
-        <li><a href={phoneHref}>{site.phone}</a></li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li class="muted">{site.city}, {site.state}</li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="fh">Towns we serve</h2>
-      <ul class="fl">
-        {townPages.map((t) => <li><a href={`/service-area/${t.slug}/`}>{t.name}</a></li>)}
-        <li><a href="/service-area/">Lake Murray &amp; Lake Texoma</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="fh">Info</h2>
-      <ul class="fl">
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/book/">{site.prelaunch ? 'Join the waitlist' : 'Book a dumpster'}</a></li>
-        <li><a href="/contractors/">Contractors</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/rental-terms/">Rental terms</a></li>
-      </ul>
-    </div>
+    <nav aria-label="Footer" class="links small">
+      <a href="/pricing/">Pricing</a>
+      <a href="/book/">{site.prelaunch ? 'Waitlist' : 'Book'}</a>
+      <a href="/contractors/">Contractors</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/rental-terms/">Rental terms</a>
+    </nav>
+    <p class="towns small muted">
+      Dumpster rental in {townPages.map((t, i) => (
+        <>{i > 0 && ', '}<a href={`/service-area/${t.slug}/`}>{t.name}</a></>
+      ))} and the Lake Murray and Lake Texoma areas.
+    </p>
+    <p class="small muted copy">© {year} {site.name}</p>
   </div>
-  <div class="wrap legal muted">© {year} {site.name}. {site.domain}</div>
 </footer>
 <style>
-  .site-footer { border-top: 4px solid var(--yellow); padding: 48px 0 28px; background: #070707; }
-  .fh { font-size: 1.15rem; letter-spacing: .1em; color: var(--yellow); margin-bottom: 12px; }
-  .fl { list-style: none; padding: 0; margin: 0; }
-  .fl li { margin-bottom: 8px; }
-  .fl a { color: var(--white); text-decoration: none; display: inline-block; padding: 2px 0; }
-  .fl a:hover { color: var(--yellow); text-decoration: underline; }
-  .small { font-size: .95rem; }
-  .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .9rem; }
+  .site-footer { border-top: 4px solid var(--yellow); padding: 40px 0 24px; margin-top: 0; }
+  .top { display: grid; gap: 20px; }
+  .addr { margin: 12px 0 0; }
+  .contact { display: flex; flex-direction: column; gap: 6px; }
+  .contact a { color: var(--white); font-weight: 600; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .links a { color: var(--white); text-decoration: none; padding: 4px 0; }
+  .links a:hover, .contact a:hover { color: var(--yellow); }
+  .towns a { color: var(--muted); }
+  .copy { margin: 16px 0 0; }
+  @media (min-width: 860px) { .top { grid-template-columns: 1fr auto; align-items: end; } .contact { text-align: right; } }
 </style>

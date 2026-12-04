@@ -49,16 +49,26 @@ export const site = {
   counties: ['Carter', 'Love', 'Murray'],
 
   // ---------------------------------------------------------------
-  // LOGO
-  // Drop the logo files into  public/assets/logo/  and put the file
-  // names here. Until a file exists, a plain text wordmark is shown.
-  //   header: used in the top bar (wide/horizontal logo works best)
-  //   mark:   square version (pelican), used in the footer
+  // LOGO & PHOTO
+  // Logo files are in public/assets/logo/. They were made from the
+  // original logo (venture-logo-original.jpg) with only the white
+  // background removed; the "on-dark" version has ENVIRONMENTAL in white,
+  // the same as on the dumpster wrap.
+  // To use a new photo, replace public/images/dumpster-*.webp/.jpg
+  // (same names, sizes 640, 960 and 1200 pixels wide).
   // ---------------------------------------------------------------
   logo: {
-    header: '/assets/logo/logo-horizontal.svg',
-    mark: '/assets/logo/logo-mark.svg',
+    onDark: '/assets/logo/logo-on-dark',   // site header and footer
+    onLight: '/assets/logo/logo-on-light', // for white backgrounds
     alt: 'Venture Environmental',
+    width: 1318,
+    height: 480,
+  },
+  photo: {
+    file: '/images/dumpster', // dumpster-640.webp, dumpster-960.webp, ...
+    alt: 'Venture Environmental 15-yard roll-off dumpster, black with a yellow top rail, parked on a driveway',
+    width: 1200,
+    height: 896,
   },
 
   // ---------------------------------------------------------------
@@ -142,15 +152,14 @@ export const site = {
   shinglesNote: 'Shingles are allowed, up to the fill line.',
 
   // ---------------------------------------------------------------
-  // OUR PROMISES (shown on the home page)
+  // WHAT CUSTOMERS CAN COUNT ON (short list on the home page)
   // ---------------------------------------------------------------
   promises: [
-    { title: 'Posted prices', text: 'Every rental price and every fee is posted on this site, with the exact dollar amount.' },
-    { title: 'No surprise fees', text: 'If a fee could apply to you, you can read about it before you book. Nothing gets added that isn\'t listed.' },
-    { title: 'On-time delivery windows', text: 'You get a delivery window, and we show up inside it.' },
-    { title: 'Text updates', text: 'We text you when the truck is on the way.' },
-    { title: 'Clean cans', text: 'Our dumpsters show up clean, not caked with the last job.' },
-    { title: 'Driveway protection', text: 'We set boards under the can to help protect your driveway.' },
+    'Posted prices, no surprise fees',
+    'On-time delivery windows',
+    'A text when the truck is on the way',
+    'Clean cans',
+    'Boards under the can to protect your driveway',
   ],
 };
 
@@ -165,7 +174,7 @@ export const phoneHref = 'tel:+1' + site.phone.replace(/\D/g, '');
 export const phoneIsPlaceholder = /x/i.test(site.phone);
 
 /** "$350" */
-export const money = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+export const money = (n) => '$' + Number(n).toLocaleString('en-US', Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export const standardRental = site.rentals.find((r) => r.standard) || site.rentals[0];
 export const lowestPrice = Math.min(...site.rentals.map((r) => r.price));

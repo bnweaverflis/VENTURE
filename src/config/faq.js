@@ -39,7 +39,7 @@ export const faqs = [
   {
     topic: 'What goes in',
     q: 'Can I throw away shingles?',
-    a: `<p>Yes. Shingles are allowed up to the fill line. Shingles are heavy, so for a roof tear-off we suggest the roofing rental: 7 days with ${roofing.tonsIncluded} tons included for ${money(roofing.price)}.</p>`,
+    a: `<p>Yes. Shingles are allowed up to the fill line. Shingles are heavy, so plan for weight. There's also a roofing rental: 7 days with ${roofing.tonsIncluded} tons included for ${money(roofing.price)}.</p>`,
   },
   {
     topic: 'What goes in',

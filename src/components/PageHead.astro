@@ -1,0 +1,16 @@
+---
+// Title area at the top of inner pages
+interface Props { title: string; crumbs?: { href: string; label: string }[] }
+const { title, crumbs = [] } = Astro.props;
+---
+<div class="page-head">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>{crumbs.map((c) => <> / <a href={c.href}>{c.label}</a></>)}
+      </nav>
+    )}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</div>

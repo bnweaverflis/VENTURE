@@ -5,7 +5,7 @@
 //  You shouldn't need to edit this file.
 // =====================================================================
 
-const money = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const money = (n) => '$' + Number(n).toLocaleString('en-US', Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // ---------- sending ----------
 document.querySelectorAll('form[data-ajax]').forEach((form) => {
