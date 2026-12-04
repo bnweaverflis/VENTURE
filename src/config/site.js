@@ -152,14 +152,16 @@ export const site = {
   shinglesNote: 'Shingles are allowed, up to the fill line.',
 
   // ---------------------------------------------------------------
-  // WHAT CUSTOMERS CAN COUNT ON (short list on the home page)
+  // WHAT CUSTOMERS CAN COUNT ON (the black band on the home page)
+  // icon: one of the names in src/components/Icon.astro
   // ---------------------------------------------------------------
   promises: [
-    'Posted prices, no surprise fees',
-    'On-time delivery windows',
-    'A text when the truck is on the way',
-    'Clean cans',
-    'Boards under the can to protect your driveway',
+    { icon: 'dollar', title: 'Posted prices', text: 'Every rental price and every fee is on this site, with the exact dollar amount.' },
+    { icon: 'shield', title: 'No surprise fees', text: 'If a fee could apply, you can read about it before you book. Nothing extra gets added.' },
+    { icon: 'clock', title: 'On-time delivery windows', text: 'You get a delivery window, and we show up inside it.' },
+    { icon: 'message', title: 'Text updates', text: 'We text you when the truck is on the way.' },
+    { icon: 'sparkle', title: 'Clean cans', text: 'Our dumpsters show up clean, not caked with the last job.' },
+    { icon: 'home', title: 'Driveway protection', text: 'We set boards under the can to help protect your driveway.' },
   ],
 };
 

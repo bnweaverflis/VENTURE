@@ -1,9 +1,10 @@
 ---
-// Title area at the top of inner pages
+// Title banner at the top of inner pages: the dumpster photo, darkened, behind the title
+import { site } from '../config/site.js';
 interface Props { title: string; crumbs?: { href: string; label: string }[] }
 const { title, crumbs = [] } = Astro.props;
 ---
-<div class="page-head">
+<div class="banner" style={`--banner-img: url(${site.photo.file}-1200.webp)`}>
   <div class="wrap">
     {crumbs.length > 0 && (
       <nav class="breadcrumbs" aria-label="Breadcrumb">

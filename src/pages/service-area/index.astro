@@ -16,10 +16,10 @@ const zones = [
     <p class="lead">We're based in {site.city} and deliver across Carter, Love and Murray counties. What you pay depends on the zone.</p>
   </PageHead>
 
-  <section class="section">
-    <div class="wrap two-col">
+  <section class="section tint">
+    <div class="wrap split" style="align-items:start">
       {zones.map((z) => (
-        <div>
+        <div class="card">
           <h2>{z.title}</h2>
           <p class="muted">{z.note}</p>
           <ul class="towns">
@@ -52,6 +52,6 @@ const zones = [
   .towns { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .towns li { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .towns a, .towns span:first-child { font-weight: 600; }
-  .towns a { color: var(--white); }
-  .towns a:hover { color: var(--yellow); }
+  .towns a { color: var(--black); }
+  .towns a:hover { text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
 </style>

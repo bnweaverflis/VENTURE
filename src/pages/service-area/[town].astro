@@ -38,7 +38,7 @@ const breadcrumbSchema = {
   <section class="section">
     <div class="wrap narrow">
       <h2>Prices in {town.name}</h2>
-      <table class="prices">
+      <div class="table-card"><table class="prices">
         <caption class="sr-only">15-yard dumpster prices delivered to {town.name}</caption>
         <thead><tr><th scope="col">Rental</th><th scope="col">Price</th><th scope="col">Weight included</th></tr></thead>
         <tbody>
@@ -46,22 +46,22 @@ const breadcrumbSchema = {
             <tr><th scope="row">{r.label}</th><td class="num">{money(r.price + zoneFee)}</td><td>{r.tonsIncluded} tons</td></tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p class="muted small" style="margin-top:14px">
         {town.zone === 2 ? `Includes the ${money(zoneFee)} Zone 2 delivery charge. ` : ''}Extra days {money(site.fees.extraDay)} each. <a href="/pricing/">All fees</a>
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap two-col">
+  <section class="section tint">
+    <div class="wrap split" style="align-items:start">
       <div>
         <h2>Common jobs</h2>
-        <ul class="list">{c.projects.map((p) => <li>{p}</li>)}</ul>
+        <ul class="checks">{c.projects.map((p) => <li>{p}</li>)}</ul>
       </div>
       <div>
         <h2>Tips for {town.name}</h2>
-        <ul class="list">{c.tips.map((p) => <li>{p}</li>)}</ul>
+        <ul class="checks">{c.tips.map((p) => <li>{p}</li>)}</ul>
       </div>
     </div>
   </section>

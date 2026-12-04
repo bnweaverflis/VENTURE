@@ -15,11 +15,11 @@ const showSetupWarning = !site.formEndpoint && import.meta.env.DEV;
     <p class="lead">For roofers, remodelers, builders and property managers who need dumpsters on a schedule.</p>
   </PageHead>
 
-  <section class="section">
-    <div class="wrap two-col">
+  <section class="section tint">
+    <div class="wrap split" style="align-items:start">
       <div>
         <h2>What you get</h2>
-        <ul class="list">
+        <ul class="checks">
           <li><strong>Priority scheduling.</strong> Contractor jobs go to the front of our schedule.</li>
           <li><strong>Swaps.</strong> We pull a full dumpster and drop an empty one.</li>
           <li><strong>Monthly billing</strong> after a few rentals, instead of paying job by job.</li>
@@ -29,7 +29,7 @@ const showSetupWarning = !site.formEndpoint && import.meta.env.DEV;
         <p class="muted">Questions? Call <a href={phoneHref}>{site.phone}</a>.</p>
       </div>
 
-      <div id="contact">
+      <div id="contact" class="form-card">
         <h2>Set up an account</h2>
         {showSetupWarning && (
           <p class="notice" style="margin-bottom:20px"><strong>Setup needed:</strong> no form endpoint is set. Add <code>formEndpoint</code> in <code>src/config/site.js</code>. (Only shows on your computer.)</p>
@@ -51,7 +51,7 @@ const showSetupWarning = !site.formEndpoint && import.meta.env.DEV;
           </div>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="form-status" role="alert" tabindex="-1" hidden></p>
-          <div><button class="btn btn-primary" type="submit">Send</button></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Send</button>
         </form>
         <div class="form-success" tabindex="-1" hidden>
           <h2>Thanks, we got it</h2>

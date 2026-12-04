@@ -20,7 +20,7 @@ const names = (list) => list.map((t) => t.name).join(', ');
   <section class="section">
     <div class="wrap narrow">
       <h2>Rentals</h2>
-      <table class="prices">
+      <div class="table-card"><table class="prices">
         <caption class="sr-only">Rental prices</caption>
         <thead><tr><th scope="col">Rental</th><th scope="col">Price</th><th scope="col">Weight included</th></tr></thead>
         <tbody>
@@ -32,7 +32,7 @@ const names = (list) => list.map((t) => t.name).join(', ');
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p class="muted small" style="margin-top:14px">
         Prices above are for {names(zone1Towns)}. {names(zone2Towns)} add {money(f.zone2)} for delivery.
       </p>
@@ -43,7 +43,7 @@ const names = (list) => list.map((t) => t.name).join(', ');
     <div class="wrap narrow">
       <h2>Other fees</h2>
       <p class="muted">These only apply if they come up.</p>
-      <table class="prices">
+      <div class="table-card"><table class="prices">
         <caption class="sr-only">Other fees</caption>
         <tbody>
           <tr><th scope="row">Extra days</th><td class="num">{money(f.extraDay)}<span class="unit">/day</span></td></tr>
@@ -52,7 +52,7 @@ const names = (list) => list.map((t) => t.name).join(', ');
           <tr><th scope="row">Trip fee<span class="row-note">If we can't place the dumpster when we arrive</span></th><td class="num">{money(f.tripFee)}</td></tr>
           <tr><th scope="row">Prohibited items found<span class="row-note">Plus the actual disposal cost</span></th><td class="num">{money(f.prohibitedItem)}</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 
