@@ -2,6 +2,7 @@
 // SERVICE AREA OVERVIEW. Towns and zones come from src/config/site.js
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import ServiceMap from '../../components/ServiceMap.astro';
 import { site, money, phoneHref, zone1Towns, zone2Towns } from '../../config/site.js';
 const zones = [
   { title: 'Zone 1', note: `${site.zone1Description}. Base price.`, towns: zone1Towns },
@@ -15,6 +16,13 @@ const zones = [
   <PageHead title="Service area">
     <p class="lead">We're based in {site.city} and deliver across Carter, Love and Murray counties. What you pay depends on the zone.</p>
   </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <ServiceMap />
+      <p class="muted small" style="margin-top:10px">Tap a pin for the zone and prices. Zones go by town, not by distance, so check the lists below.</p>
+    </div>
+  </section>
 
   <section class="section tint">
     <div class="wrap split" style="align-items:start">

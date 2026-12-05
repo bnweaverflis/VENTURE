@@ -112,21 +112,24 @@ export const site = {
   // ---------------------------------------------------------------
   // SERVICE AREA
   // zone: 1 = base price, 2 = base price + fees.zone2
+  // lat/lng place the town's pin on the service area map
+  //       (labelLeft: true puts the name on the left of the pin)
+  //       (the lake entries are approximate, for the general area)
   // page: true creates a page at /service-area/<slug>/
   //       (the text for each town page lives in src/config/towns.js)
   // ---------------------------------------------------------------
   zone1Description: 'Within about 25 miles of Springer',
   zone2Description: 'Farther out and lake areas',
   towns: [
-    { name: 'Ardmore', slug: 'ardmore', county: 'Carter', zone: 1, page: true },
-    { name: 'Springer', slug: 'springer', county: 'Carter', zone: 1, page: true },
-    { name: 'Lone Grove', slug: 'lone-grove', county: 'Carter', zone: 1, page: true },
-    { name: 'Davis', slug: 'davis', county: 'Murray', zone: 1, page: true },
-    { name: 'Marietta', slug: 'marietta', county: 'Love', zone: 2, page: true },
-    { name: 'Thackerville', slug: 'thackerville', county: 'Love', zone: 2, page: true },
-    { name: 'Sulphur', slug: 'sulphur', county: 'Murray', zone: 2, page: true },
-    { name: 'Lake Murray area', slug: 'lake-murray', county: null, zone: 2, page: false },
-    { name: 'Lake Texoma area', slug: 'lake-texoma', county: null, zone: 2, page: false },
+    { name: 'Ardmore', slug: 'ardmore', county: 'Carter', zone: 1, page: true, lat: 34.1743, lng: -97.1436 },
+    { name: 'Springer', slug: 'springer', county: 'Carter', zone: 1, page: true, lat: 34.3082, lng: -97.138 },
+    { name: 'Lone Grove', slug: 'lone-grove', county: 'Carter', zone: 1, page: true, lat: 34.1754, lng: -97.2631, labelLeft: true },
+    { name: 'Davis', slug: 'davis', county: 'Murray', zone: 1, page: true, lat: 34.5537, lng: -97.1189 },
+    { name: 'Marietta', slug: 'marietta', county: 'Love', zone: 2, page: true, lat: 33.937, lng: -97.117 },
+    { name: 'Thackerville', slug: 'thackerville', county: 'Love', zone: 2, page: true, lat: 33.7937, lng: -97.1431 },
+    { name: 'Sulphur', slug: 'sulphur', county: 'Murray', zone: 2, page: true, lat: 34.5076, lng: -96.9683 },
+    { name: 'Lake Murray area', slug: 'lake-murray', county: null, zone: 2, page: false, lat: 34.07, lng: -97.07 },
+    { name: 'Lake Texoma area', slug: 'lake-texoma', county: null, zone: 2, page: false, lat: 33.865, lng: -96.9 },
   ],
 
   // ---------------------------------------------------------------

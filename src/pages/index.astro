@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import ContactBand from '../components/ContactBand.astro';
+import ServiceMap from '../components/ServiceMap.astro';
 import { site, phoneHref, money, standardRental, lowestPrice, zone1Towns, zone2Towns } from '../config/site.js';
 import { faqs } from '../config/faq.js';
 
@@ -147,7 +148,8 @@ const steps = [
         <h2>Carter, Love &amp; <span class="mark">Murray counties</span></h2>
         <p class="lead">Based in {site.city}. What you pay depends on the zone.</p>
       </div>
-      <div class="grid cols-2">
+      <ServiceMap id="home-map" />
+      <div class="grid cols-2" style="margin-top:28px">
         <div class="card">
           <h3>Zone 1 · Base price</h3>
           <p class="muted">{site.zone1Description}</p>

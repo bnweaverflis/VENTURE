@@ -1,0 +1,179 @@
+---
+// SERVICE AREA MAP
+// A street map with the counties we serve shaded, and a pin for every
+// town colored by zone. Everything comes from src/config/site.js
+// (towns, lat/lng, zone, zone2 fee). County outlines come from
+// src/config/counties.geo.json (rebuild with: node tools/make-counties.mjs).
+//
+// The map library (Leaflet) only loads when the map scrolls into view,
+// so it doesn't slow down the page. Street tiles: OpenStreetMap.
+// Without JavaScript the box shows a short note, and the town lists
+// next to the map still work.
+import { site, money } from '../config/site.js';
+import counties from '../config/counties.geo.json';
+
+const pins = site.towns.map((t) => ({
+  name: t.name,
+  zone: t.zone,
+  lat: t.lat,
+  lng: t.lng,
+  area: !t.page,
+  labelLeft: !!t.labelLeft,
+  href: t.page ? `/service-area/${t.slug}/` : null,
+  note: t.zone === 2 ? `Zone 2 · +${money(site.fees.zone2)} delivery` : 'Zone 1 · base price',
+}));
+const data = { pins, counties };
+const { id = 'service-map' } = Astro.props;
+---
+<figure class="service-map">
+  <div
+    class="map"
+    id={id}
+    role="region"
+    aria-label="Map of our service area: Carter, Love and Murray counties, with a pin for each town by zone"
+    data-map={JSON.stringify(data)}
+  >
+    <p class="map-fallback">Map loading…</p>
+  </div>
+  <figcaption class="legend">
+    <span><i class="sw area" aria-hidden="true"></i>Counties we serve</span>
+    <span><i class="dot z1" aria-hidden="true"></i>Zone 1 · base price</span>
+    <span><i class="dot z2" aria-hidden="true"></i>Zone 2 · +{money(site.fees.zone2)} delivery</span>
+  </figcaption>
+</figure>
+
+<script>
+  const maps = document.querySelectorAll<HTMLElement>('.service-map .map');
+
+  async function draw(el: HTMLElement) {
+    const [{ default: L }] = await Promise.all([
+      import('leaflet'),
+      import('leaflet/dist/leaflet.css'),
+    ]);
+    const { pins, counties } = JSON.parse(el.dataset.map || '{}');
+    el.querySelector('.map-fallback')?.remove();
+
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const map = L.map(el, {
+      zoomSnap: 0.25, // fit the counties snugly
+      scrollWheelZoom: false, // don't hijack page scrolling
+      dragging: !touch, // on phones, one finger scrolls the page; use + / − to zoom
+      attributionControl: true,
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 16,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    // Shaded counties
+    const area = L.geoJSON(counties, {
+      style: { color: '#0b0b0b', weight: 1.5, dashArray: '6 5', fillColor: '#e6ff00', fillOpacity: 0.2 },
+      interactive: false,
+    }).addTo(map);
+    // set the view before adding circles; extra room on the right for town names
+    map.fitBounds(area.getBounds(), { paddingTopLeft: [16, 16], paddingBottomRight: [130, 16] });
+    counties.features.forEach((f: any) => {
+      // county name sits in the west half of the county, away from the town pins
+      const b = L.geoJSON(f).getBounds();
+      const c = L.latLng(b.getCenter().lat, (b.getWest() + b.getCenter().lng) / 2);
+      L.marker(c, {
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({ className: 'county-label', html: f.properties.name, iconSize: [0, 0] }),
+      }).addTo(map);
+    });
+
+    // Zone halo + pin for each town
+    pins.forEach((p: any) => {
+      const color = p.zone === 2 ? '#ff3d8b' : '#0b0b0b';
+      L.circle([p.lat, p.lng], {
+        radius: p.area ? 9000 : 5000,
+        color,
+        weight: 1.5,
+        fillColor: p.zone === 2 ? '#ff3d8b' : '#e6ff00',
+        fillOpacity: p.zone === 2 ? 0.14 : 0.45,
+        interactive: false,
+      }).addTo(map);
+
+      const marker = L.marker([p.lat, p.lng], {
+        title: `${p.name}: ${p.note}`,
+        alt: p.name,
+        icon: L.divIcon({
+          className: '',
+          html: `<span class="pin z${p.zone}"></span><span class="pin-label${p.labelLeft ? ' left' : ''}">${p.name}</span>`,
+          iconSize: [18, 18],
+          iconAnchor: [9, 9],
+          popupAnchor: [0, -10],
+        }),
+      }).addTo(map);
+      marker.bindPopup(
+        `<strong>${p.name}</strong><br>${p.note}` +
+          (p.href ? `<br><a href="${p.href}">Prices in ${p.name} →</a>` : '')
+      );
+    });
+
+    new ResizeObserver(() => { map.invalidateSize(); }).observe(el);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          io.unobserve(e.target);
+          draw(e.target as HTMLElement);
+        }
+      });
+    }, { rootMargin: '300px' });
+    maps.forEach((m) => io.observe(m));
+  } else {
+    maps.forEach((m) => draw(m));
+  }
+</script>
+
+<style>
+  .service-map { margin: 0; }
+  .map {
+    height: 440px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: #e8e9e3;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+    z-index: 0; /* keep Leaflet's panes under the sticky header */
+  }
+  @media (min-width: 900px) { .map { height: 540px; } }
+  .map-fallback { margin: 0; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: .95rem; font-weight: 600; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw.area { width: 22px; height: 14px; border: 2px dashed var(--black); background: rgba(230, 255, 0, .45); border-radius: 3px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--white); box-shadow: 0 0 0 1.5px var(--black); }
+  .dot.z1 { background: var(--black); box-shadow: 0 0 0 1.5px var(--black), 0 0 0 5px var(--yellow); }
+  .dot.z2 { background: var(--pink); }
+
+  /* Leaflet builds these elements, so they need :global */
+  .map :global(.pin) {
+    display: block; width: 18px; height: 18px; border-radius: 50%;
+    border: 3px solid var(--white); box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+  }
+  .map :global(.pin.z1) { background: var(--black); }
+  .map :global(.pin.z2) { background: var(--pink); }
+  .map :global(.pin-label) {
+    position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+    white-space: nowrap; font: 700 13px/1 var(--font-body); color: var(--black);
+    background: rgba(255, 255, 255, .92); padding: 4px 7px; border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+  }
+  .map :global(.pin-label.left) { left: auto; right: 22px; }
+  .map :global(.county-label) {
+    white-space: nowrap; transform: translate(-50%, -50%); width: max-content !important; height: auto !important;
+    font: 800 15px/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(11, 11, 11, .55); text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  }
+  .map :global(.leaflet-marker-icon:focus-visible .pin) { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .map :global(.leaflet-popup-content) { font: 14px/1.5 var(--font-body); margin: 12px 16px; }
+  .map :global(.leaflet-popup-content a) { color: var(--black); font-weight: 700; }
+  .map :global(.leaflet-control-zoom a) { width: 36px; height: 36px; line-height: 36px; }
+</style>
