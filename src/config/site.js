@@ -42,7 +42,7 @@ export const site = {
   tagline: 'Roll-off dumpster rentals in southern Oklahoma',
   domain: 'RentVenture.com',
   url: 'https://rentventure.com', // no trailing slash
-  phone: '580-XXX-XXXX', // PLACEHOLDER — change to the real number
+  phone: '580-217-3131',
   email: 'hello@rentventure.com', // PLACEHOLDER — change to the real inbox
   city: 'Springer',
   state: 'OK',

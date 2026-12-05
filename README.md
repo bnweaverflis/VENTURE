@@ -73,8 +73,6 @@ Rules of thumb:
 
 **Towns:** each town has a `zone` (1 = base price, 2 = base + `fees.zone2`). `page: true` creates a page at `/service-area/<slug>/`. If you add a new town with `page: true`, also add its text to `src/config/towns.js` (copy an existing block), and the sitemap updates automatically.
 
-> The phone number is still the placeholder `580-XXX-XXXX`. While it is, it's left out of the Google business data. Once you set a real number, it's included automatically.
-
 ---
 
 ## 3. Logo, photo and icons
