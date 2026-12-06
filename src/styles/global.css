@@ -7,7 +7,7 @@
 :root {
   --black: #0b0b0b; /* brand black: header text, dark bands, footer */
   --yellow: #e6ff00; /* brand yellow: buttons, highlights on black */
-  --pink: #ff3d8b; /* tiny accents only */
+  --pink: #ff3d8b; /* accents: outlines, rules, small labels. Black text on pink is fine; white on pink is too faint */
   --white: #ffffff;
   --tint: #f3f4ef; /* pale background for alternating sections */
   --line: #e2e3dc; /* borders on light backgrounds */
@@ -110,7 +110,23 @@ a {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+/* short pink rule before section labels */
+.kicker::before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pink);
+  vertical-align: middle;
+  margin: -2px 10px 0 0;
+}
+.center .kicker::before,
+.section-head.center .kicker::before {
+  display: block;
+  margin: 0 auto 10px;
 }
 .dark .kicker {
   color: var(--yellow);
@@ -235,7 +251,7 @@ a {
 .card {
   background: var(--white);
   border: 1px solid var(--line);
-  border-top: 5px solid var(--black);
+  border-top: 5px solid var(--pink);
   border-radius: var(--radius);
   padding: 26px 24px;
   box-shadow: var(--shadow);
@@ -259,6 +275,7 @@ a {
   border-radius: 50%;
   background: var(--yellow);
   color: var(--black);
+  border: 2.5px solid var(--pink); /* yellow with a pink outline, like the logo */
   margin-bottom: 14px;
 }
 .icon-badge svg {
@@ -381,6 +398,7 @@ a {
   width: 22px;
   height: 22px;
   border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--pink);
   background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 
@@ -446,7 +464,7 @@ table.prices td.num {
   border-radius: var(--radius);
   padding: 28px 22px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
-  border-top: 5px solid var(--yellow);
+  border-top: 5px solid var(--pink);
 }
 @media (min-width: 640px) {
   .form-card {
@@ -563,5 +581,5 @@ fieldset {
   border-radius: 6px;
 }
 .form-success {
-  border-top: 5px solid var(--yellow);
+  border-top: 5px solid var(--pink);
 }

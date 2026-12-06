@@ -50,19 +50,22 @@ export const site = {
 
   // ---------------------------------------------------------------
   // LOGO & PHOTO
-  // Logo files are in public/assets/logo/. They were made from the
-  // original logo (venture-logo-original.jpg) with only the white
-  // background removed; the "on-dark" version has ENVIRONMENTAL in white,
-  // the same as on the dumpster wrap.
+  // The full logo kit (all 13 versions, plus .ai and .pdf) is in brand/.
+  // The website uses copies in public/assets/logo/:
+  //   venture-logo.svg    pelican + wordmark (brand/svg/venture-03.svg),
+  //                       works on white and on black
+  //   venture-pelican.svg the pelican alone (brand/svg/venture-01.svg),
+  //                       used for the browser-tab icon
   // To use a new photo, replace public/images/dumpster-*.webp/.jpg
   // (same names, sizes 640, 960 and 1200 pixels wide).
   // ---------------------------------------------------------------
   logo: {
-    onDark: '/assets/logo/logo-on-dark',   // site header and footer
-    onLight: '/assets/logo/logo-on-light', // for white backgrounds
+    file: '/assets/logo/venture-logo.svg',
+    png: '/assets/logo/venture-logo.png', // for Google and link previews
+    icon: '/assets/logo/venture-pelican.svg',
     alt: 'Venture Environmental',
-    width: 1318,
-    height: 480,
+    width: 349.5, // the SVG's proportions
+    height: 131.6,
   },
   photo: {
     file: '/images/dumpster', // dumpster-640.webp, dumpster-960.webp, ...

@@ -77,10 +77,12 @@ Rules of thumb:
 
 ## 3. Logo, photo and icons
 
-**Logo** (`public/assets/logo/`):
-- `venture-logo-original.jpg` is the original file, kept unchanged.
-- `logo-on-dark.*` is the same logo with the white background removed and "ENVIRONMENTAL" in white, matching the dumpster wrap. The site uses this one.
-- `logo-on-light.*` is the same logo with the white background removed and original colors, for white backgrounds.
+**Logo kit** (`brand/`): all 13 logo versions as `.svg` and `.png`, plus the original `.ai` and `.pdf`. Not published on the website; it's kept here so the files are in one place.
+
+**Logo on the website** (`public/assets/logo/`):
+- `venture-logo.svg`: pelican + wordmark (same as `brand/svg/venture-03.svg`). Used in the header and footer; it works on white and on black.
+- `venture-logo.png`: the same logo, 640px wide, for Google and link previews.
+- `venture-pelican.svg`: the pelican alone (`brand/svg/venture-01.svg`), used as the browser-tab icon.
 
 **Photo** (`public/images/`): `dumpster-640/960/1200` in `.webp` and `.jpg` (the browser picks the right size), plus `dumpster-original.jpg`. To swap in a new photo, replace those files using the same names and widths, and update `photo` (width, height, alt text) in `src/config/site.js`.
 
@@ -90,7 +92,7 @@ node tools/make-images.mjs
 ```
 (This needs Playwright. If it says it's missing, first run `npm i -D playwright` and then `npx playwright install chromium`.)
 
-**Icons:** `favicon-48.png`, `apple-touch-icon.png` and `icon-512.png` are the full logo centered on black. If you get a square version of the logo (just the V, or the pelican), replace these three files with it at the same sizes.
+**Icons:** `favicon-48.png`, `apple-touch-icon.png` (phone home screen) and `icon-512.png` are the pelican from `brand/png/venture-01.png`, centered on a square (black background for the last two).
 
 ## 4. Connect the forms (Formspree)
 

@@ -1,22 +1,17 @@
 ---
-// The Venture Environmental logo. File paths are in src/config/site.js -> logo
-// `variant`: 'dark' for black backgrounds (white ENVIRONMENTAL), 'light' for white backgrounds
+// The Venture Environmental logo (pelican + wordmark).
+// File path is in src/config/site.js -> logo. The same file works on
+// white and black backgrounds.
 import { site } from '../config/site.js';
-interface Props { variant?: 'dark' | 'light'; height?: number; eager?: boolean }
-const { variant = 'dark', height = 44, eager = false } = Astro.props;
-const base = variant === 'dark' ? site.logo.onDark : site.logo.onLight;
+interface Props { height?: number; eager?: boolean }
+const { height = 44, eager = false } = Astro.props;
 const width = Math.round((site.logo.width / site.logo.height) * height);
 ---
-<picture>
-  <source type="image/webp" srcset={`${base}-320.webp 320w, ${base}-640.webp 640w`} sizes={`${width}px`} />
-  <img
-    src={`${base}-320.png`}
-    srcset={`${base}-320.png 320w, ${base}-640.png 640w`}
-    sizes={`${width}px`}
-    width={width}
-    height={height}
-    alt={site.logo.alt}
-    loading={eager ? 'eager' : 'lazy'}
-    decoding="async"
-  />
-</picture>
+<img
+  src={site.logo.file}
+  width={width}
+  height={height}
+  alt={site.logo.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>

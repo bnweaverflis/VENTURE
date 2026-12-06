@@ -30,7 +30,7 @@ const business = {
   ...(phoneIsPlaceholder ? {} : { telephone: '+1-' + site.phone }),
   email: site.email,
   image: new URL(site.photo.file + '-1200.jpg', site.url).href,
-  logo: new URL(site.logo.onLight + '.png', site.url).href,
+  logo: new URL(site.logo.png, site.url).href,
   priceRange: `$${lowestPrice}-$${highestPrice}`,
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.state, addressCountry: 'US' },
   areaServed: [
@@ -57,6 +57,7 @@ const schemas = [business, ...(schema ? (Array.isArray(schema) ? schema : [schem
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#0B0B0B" />
+    <link rel="icon" href={site.logo.icon} type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
