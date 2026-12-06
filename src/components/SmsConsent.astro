@@ -1,0 +1,16 @@
+---
+// Small print above each form's submit button: permission to call/text
+// about the request, and a link to the privacy policy.
+// Covers texts about the customer's own request and rental only
+// (delivery windows, "on the way"). Sending sales or promo texts needs
+// a separate, unchecked opt-in box. Ask your attorney before adding one.
+import { site } from '../config/site.js';
+---
+<p class="consent">
+  By sending this, you agree that {site.name} may call or text you at the number you gave about this request and your rental.
+  Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy/">Privacy policy</a>.
+</p>
+<style>
+  .consent { font-size: .8rem; line-height: 1.45; color: var(--muted); margin: 0; }
+  .consent a { color: inherit; }
+</style>

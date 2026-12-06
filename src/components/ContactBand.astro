@@ -2,6 +2,7 @@
 // Dark band with contact details on the left and a short form on the right.
 // Pre-launch: it's a waitlist sign-up. After launch: a quick quote request.
 // Sends to site.formEndpoint (same as the other forms).
+import SmsConsent from './SmsConsent.astro';
 import Icon from './Icon.astro';
 import { site, phoneHref, money } from '../config/site.js';
 const pre = site.prelaunch;
@@ -45,7 +46,8 @@ const phoneDigits = '+1' + site.phone.replace(/\D/g, '');
         </div>
         <div class="field"><label for="q-msg">What's the project? <span class="hint">Optional</span></label><textarea id="q-msg" name="notes"></textarea></div>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <p class="form-status" role="alert" tabindex="-1" hidden></p>
+        <SmsConsent />
+          <p class="form-status" role="alert" tabindex="-1" hidden></p>
         <button class="btn btn-primary" type="submit">{pre ? 'Join the waitlist' : 'Send request'}</button>
       </form>
       <div class="form-success" tabindex="-1" hidden>

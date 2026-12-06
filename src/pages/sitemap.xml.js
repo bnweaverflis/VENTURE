@@ -6,6 +6,7 @@ const pages = ['/', '/pricing/', '/book/', '/contractors/', '/service-area/', '/
 
 export function GET() {
   if (!site.termsDraft) pages.push('/rental-terms/'); // hidden while terms are a draft
+  if (!site.privacyDraft) pages.push('/privacy/'); // hidden while the policy is a draft
   const urls = [...pages, ...townPages.map((t) => `/service-area/${t.slug}/`)];
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

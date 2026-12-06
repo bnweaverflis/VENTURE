@@ -1,0 +1,92 @@
+---
+// PRIVACY POLICY (DRAFT, needs legal review before launch)
+// Written to match how this site actually works today:
+//   - forms send through Formspree (site.formEndpoint)
+//   - hosted on Vercel
+//   - fonts from Google Fonts, map tiles from OpenStreetMap
+//   - no analytics, ads or tracking cookies
+// If you add any of those later (Google Analytics, Facebook pixel, a
+// payment or texting service), update this page to say so.
+// Anything inside <mark class="tbd"> is a decision you still need to make.
+// When a lawyer has reviewed it, set privacyDraft: false in site.js.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, phoneHref } from '../config/site.js';
+const updated = 'December 2026';
+---
+<Base
+  title="Privacy Policy | Venture Environmental"
+  description="How Venture Environmental collects and uses the information you send through our website, and how we handle calls and text messages."
+  noindex={site.privacyDraft}
+>
+  <PageHead title="Privacy policy" />
+
+  <section class="section">
+    <div class="wrap narrow terms">
+      {site.privacyDraft && (
+        <div class="draft" role="note">
+          <strong>DRAFT: for legal review.</strong> This policy has not been reviewed by an attorney and is not final.
+        </div>
+      )}
+
+      <p class="muted">Last updated {updated}</p>
+      <p>This policy explains what information {site.legalName} ("we", "us") collects through {site.domain}, how we use it, and the choices you have. In short: we use what you send us to answer you and handle your rental. We don't sell it.</p>
+
+      <h2 id="collect">1. What we collect</h2>
+      <p><strong>What you type into our forms.</strong> Depending on the form: your name, phone number, email, town, delivery address, rental choice and dates, and any notes you add.</p>
+      <p><strong>When you call, text or email us.</strong> Your phone number or email address and what you tell us.</p>
+      <p><strong>Basic technical information.</strong> Like any website, the companies that host and serve this site receive your IP address and browser type when pages load (see section 4). We don't run analytics, advertising or tracking cookies on this site.</p>
+
+      <h2 id="use">2. How we use it</h2>
+      <ul>
+        <li>To answer your questions and give you a price.</li>
+        <li>To schedule, deliver, pick up and bill your rental.</li>
+        <li>To call or text you about your request or rental, for example your delivery window or that the truck is on the way.</li>
+        <li>For waitlist sign-ups: to tell you when we open and to apply your launch discount.</li>
+        <li>To keep the records a business needs for taxes, accounting and legal reasons.</li>
+      </ul>
+
+      <h2 id="texts">3. Calls and text messages</h2>
+      <p>When you send a form with your phone number, you agree that we may call or text you at that number about your request and your rental. These are not marketing messages.</p>
+      <ul>
+        <li>How often depends on your rental; usually a few messages per rental.</li>
+        <li>Message and data rates may apply.</li>
+        <li>Reply <strong>STOP</strong> at any time to stop texts. Reply <strong>HELP</strong> for help, or call <a href={phoneHref}>{site.phone}</a>.</li>
+        <li>We do not sell or share your mobile number or text-message consent with anyone for their marketing. Text-message opt-in information is not shared with third parties.</li>
+      </ul>
+
+      <h2 id="share">4. Who we share it with</h2>
+      <p>We don't sell your information. We share it only with companies that help us run the business, and only so they can do that work:</p>
+      <ul>
+        <li><strong>Formspree</strong> receives what you send through our forms and delivers it to us.</li>
+        <li><strong>Vercel</strong> hosts this website.</li>
+        <li><strong>Google Fonts</strong> serves the fonts on this site, and <strong>OpenStreetMap</strong> serves the map on our service area pages. Your browser contacts them directly, so they receive your IP address.</li>
+        <li><mark class="tbd">[Add any phone/texting service, payment processor or scheduling software you use once chosen.]</mark></li>
+      </ul>
+      <p>We may also share information if the law requires it, or to protect our rights or someone's safety.</p>
+
+      <h2 id="keep">5. How long we keep it</h2>
+      <p>We keep rental and billing records as long as needed for business, tax and legal purposes. <mark class="tbd">[To decide: how long to keep waitlist sign-ups and quote requests that never became a rental, e.g. 2 years.]</mark></p>
+
+      <h2 id="choices">6. Your choices</h2>
+      <p>You can ask us to update or delete your information, or to stop contacting you, by calling <a href={phoneHref}>{site.phone}</a> or emailing <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to keep some records the law requires.</p>
+
+      <h2 id="kids">7. Children</h2>
+      <p>This site is for adults arranging a rental. We don't knowingly collect information from children under 13.</p>
+
+      <h2 id="changes">8. Changes</h2>
+      <p>If we change this policy, we'll post the new version here and update the date at the top.</p>
+
+      <h2 id="contact">9. Contact</h2>
+      <p>{site.legalName}, {site.city}, {site.state}. Phone <a href={phoneHref}>{site.phone}</a>. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .draft { border: 2px solid #d6005f; background: #fff0f5; color: #5a0026; padding: 14px 16px; margin-bottom: 32px; border-radius: var(--radius); }
+  .terms h2 { font-size: 1.5rem; margin-top: 1.6em; scroll-margin-top: 90px; }
+  .terms ul { padding-left: 22px; }
+  .terms li { margin-bottom: 4px; }
+  mark.tbd { background: #fff0f5; color: #8a0039; border: 1px dashed #d6005f; padding: 1px 4px; }
+</style>

@@ -8,6 +8,7 @@
 // scheduling app with Stripe), replace the booking <form> below with
 // its embed code or a link to it. The price data the estimate uses is
 // in the <script id="pricing-data"> tag near the bottom of this file.
+import SmsConsent from '../components/SmsConsent.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site, phoneHref, money, standardRental } from '../config/site.js';
@@ -69,6 +70,7 @@ const phoneDigits = '+1' + site.phone.replace(/\D/g, '');
             <textarea id="w-notes" name="notes" placeholder="e.g. garage clean-out in March"></textarea>
           </div>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <SmsConsent />
           <p class="form-status" role="alert" tabindex="-1" hidden></p>
           <div><button class="btn btn-primary" type="submit">Join the waitlist</button></div>
           <p class="muted small">We only use your info to contact you about your rental.</p>
@@ -123,6 +125,10 @@ const phoneDigits = '+1' + site.phone.replace(/\D/g, '');
             <input type="checkbox" name="prohibited_ack" value="yes" required />
             <span>I understand concrete, dirt, rock, tires, paint, chemicals, batteries, appliances with refrigerant and other <a href="/rental-terms/#prohibited">prohibited items</a> can't go in. <span class="req" aria-hidden="true">*</span></span>
           </label>
+          <label class="choice">
+            <input type="checkbox" name="terms_ack" value="yes" required />
+            <span>I've read and agree to the <a href="/rental-terms/" target="_blank">Rental terms</a>. <span class="req" aria-hidden="true">*</span></span>
+          </label>
           <div class="field">
             <label for="b-notes">Notes <span class="hint">Where to put the dumpster, gate codes, low wires</span></label>
             <textarea id="b-notes" name="notes"></textarea>
@@ -134,6 +140,7 @@ const phoneDigits = '+1' + site.phone.replace(/\D/g, '');
           </div>
 
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <SmsConsent />
           <p class="form-status" role="alert" tabindex="-1" hidden></p>
           <div><button class="btn btn-primary" type="submit">Send request</button></div>
           <p class="muted small">This is a request, not a charge. We'll confirm your delivery window and how to pay.</p>

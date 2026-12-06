@@ -24,6 +24,8 @@ export const site = {
   // Rental terms page: true = shows a DRAFT banner and hides the page from
   // Google. Set to false once a lawyer has reviewed the terms.
   termsDraft: true,
+  // Privacy policy page: same idea as termsDraft.
+  privacyDraft: true,
 
   // ---------------------------------------------------------------
   // FORMS
@@ -38,6 +40,10 @@ export const site = {
   // BUSINESS & CONTACT
   // ---------------------------------------------------------------
   name: 'Venture Environmental',
+  // The registered business name, used in the footer and the legal pages.
+  // Add "LLC" only AFTER the LLC is registered with the state:
+  //   legalName: 'Venture Environmental LLC',
+  legalName: 'Venture Environmental',
   shortName: 'Venture',
   tagline: 'Roll-off dumpster rentals in southern Oklahoma',
   domain: 'RentVenture.com',
