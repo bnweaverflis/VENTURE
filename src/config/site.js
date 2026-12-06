@@ -8,7 +8,7 @@
 //   • Keep the quotes around text:  phone: '580-555-1234',
 //   • Numbers have no quotes or $:   price: 350,
 //   • Keep the comma at the end of each line.
-//   • After saving, the site rebuilds automatically (on Netlify/Vercel
+//   • After saving, the site rebuilds automatically (on Vercel
 //     when you push; locally if `npm run dev` is running).
 // =====================================================================
 

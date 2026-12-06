@@ -1,6 +1,6 @@
 # RentVenture.com: Venture Environmental website
 
-A fast, static website for Venture Environmental's roll-off dumpster rentals, built with [Astro](https://astro.build). There's no database and no server to maintain: the site is plain HTML files that Netlify or Vercel hosts for free.
+A fast, static website for Venture Environmental's roll-off dumpster rentals, built with [Astro](https://astro.build). There's no database and no server to maintain: the site is plain HTML files that Vercel hosts for free.
 
 ---
 
@@ -157,26 +157,16 @@ git commit -m "RentVenture.com site"
 
 Then create an empty repository on GitHub and follow its "push an existing repository" instructions.
 
-### Option A: Netlify
+### Vercel
 
-1. Sign in at https://app.netlify.com, then go to **Add new site** → **Import an existing project** → **GitHub**, and pick the repository.
-2. The build settings fill in from `netlify.toml` (build command `npm run build`, publish directory `dist`). Click **Deploy**.
-3. You'll get a temporary address like `something.netlify.app`. Check the site there.
-4. **Custom domain:** go to **Site configuration** → **Domain management** → **Add a domain**, enter `rentventure.com`, and also add `www.rentventure.com`.
-5. At the company where you bought RentVenture.com (GoDaddy, Namecheap, etc.), either:
-   - **Easiest:** switch the domain's nameservers to the four Netlify nameservers it shows you, **or**
-   - add the DNS records Netlify lists (an `A` record for `@` pointing to Netlify's load-balancer IP, and a `CNAME` for `www` pointing to your `.netlify.app` address).
-6. Wait for DNS to update (minutes to a few hours). Netlify adds the free HTTPS certificate automatically. Set `rentventure.com` as the **primary domain**.
+1. Sign in at https://vercel.com with your GitHub account. Click **Add New…** → **Project**, find the `venture` repository and click **Import**. (If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to it.)
+2. Vercel detects Astro, and the rest of the settings come from `vercel.json` (build command `npm run build`, output folder `dist`). Click **Deploy**.
+3. You'll get a temporary address like `venture-xxxx.vercel.app`. Check the site there.
+4. **Custom domain:** go to the project's **Settings** → **Domains**, add `rentventure.com`, and let Vercel add `www.rentventure.com` too (it redirects one to the other).
+5. At the company where you bought RentVenture.com (GoDaddy, Namecheap, etc.), add the DNS records Vercel shows on that page: an `A` record for `@` and a `CNAME` for `www`. Or switch the domain's nameservers to Vercel's.
+6. Wait for DNS to update (minutes to a few hours). HTTPS is added automatically.
 
-### Option B: Vercel
-
-1. Sign in at https://vercel.com, click **Add New…** → **Project**, then import the GitHub repository.
-2. Vercel detects Astro (settings are also in `vercel.json`). Click **Deploy**.
-3. Go to **Project** → **Settings** → **Domains** and add `rentventure.com` and `www.rentventure.com`.
-4. At your domain registrar, add the records Vercel shows: an `A` record for `@` (Vercel's IP), and a `CNAME` for `www` → `cname.vercel-dns.com`. Or switch the nameservers to Vercel's.
-5. HTTPS is automatic once DNS resolves.
-
-**After that, every change is: edit the file → commit → push.** Netlify or Vercel rebuilds and publishes in about a minute.
+**After that, every change is: edit the file → commit → push.** Vercel rebuilds and publishes in about a minute. Every push to another branch also gets its own preview link, so you can check a change before it goes live.
 
 ### After launch: Google
 
