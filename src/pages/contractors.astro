@@ -2,14 +2,14 @@
 // CONTRACTORS PAGE
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site, phoneHref, money } from '../config/site.js';
+import { site, phoneHref, money, countyList } from '../config/site.js';
 const o = site.offers;
 const phoneDigits = '+1' + site.phone.replace(/\D/g, '');
 const showSetupWarning = !site.formEndpoint && import.meta.env.DEV;
 ---
 <Base
   title="Contractor Dumpster Rentals | Roofers & Remodelers | Venture Environmental"
-  description={`Roll-off dumpsters for contractors in Carter, Love and Murray counties: priority scheduling, swaps, monthly billing and ${money(o.contractorDiscount)} off after your first ${o.contractorDiscountAfter} rentals.`}
+  description={`Roll-off dumpsters for contractors in ${countyList}: priority scheduling, swaps, monthly billing and ${money(o.contractorDiscount)} off after your first ${o.contractorDiscountAfter} rentals.`}
 >
   <PageHead title="Contractors">
     <p class="lead">For roofers, remodelers, builders and property managers who need dumpsters on a schedule.</p>

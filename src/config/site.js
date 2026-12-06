@@ -46,7 +46,7 @@ export const site = {
   email: 'hello@rentventure.com', // PLACEHOLDER — change to the real inbox
   city: 'Springer',
   state: 'OK',
-  counties: ['Carter', 'Love', 'Murray'],
+  counties: ['Carter', 'Love', 'Murray', 'Marshall'], // shaded on the map, used in page text
 
   // ---------------------------------------------------------------
   // LOGO & PHOTO
@@ -113,23 +113,24 @@ export const site = {
   // SERVICE AREA
   // zone: 1 = base price, 2 = base price + fees.zone2
   // lat/lng place the town's pin on the service area map
-  //       (labelLeft: true puts the name on the left of the pin)
+  //       (label: 'left' or 'below' moves the name if it overlaps another)
   //       (the lake entries are approximate, for the general area)
   // page: true creates a page at /service-area/<slug>/
   //       (the text for each town page lives in src/config/towns.js)
   // ---------------------------------------------------------------
-  zone1Description: 'Within about 25 miles of Springer',
-  zone2Description: 'Farther out and lake areas',
+  zone1Description: 'Closest to Springer by road',
+  zone2Description: 'Farther out, including the Lake Texoma area',
   towns: [
     { name: 'Ardmore', slug: 'ardmore', county: 'Carter', zone: 1, page: true, lat: 34.1743, lng: -97.1436 },
     { name: 'Springer', slug: 'springer', county: 'Carter', zone: 1, page: true, lat: 34.3082, lng: -97.138 },
-    { name: 'Lone Grove', slug: 'lone-grove', county: 'Carter', zone: 1, page: true, lat: 34.1754, lng: -97.2631, labelLeft: true },
+    { name: 'Lone Grove', slug: 'lone-grove', county: 'Carter', zone: 1, page: true, lat: 34.1754, lng: -97.2631, label: 'left' },
     { name: 'Davis', slug: 'davis', county: 'Murray', zone: 1, page: true, lat: 34.5537, lng: -97.1189 },
+    { name: 'Lake Murray area', slug: 'lake-murray', county: null, zone: 1, page: false, lat: 34.07, lng: -97.07, label: 'left' },
     { name: 'Marietta', slug: 'marietta', county: 'Love', zone: 2, page: true, lat: 33.937, lng: -97.117 },
     { name: 'Thackerville', slug: 'thackerville', county: 'Love', zone: 2, page: true, lat: 33.7937, lng: -97.1431 },
+    { name: 'Madill', slug: 'madill', county: 'Marshall', zone: 2, page: true, lat: 34.0904, lng: -96.7717 },
     { name: 'Sulphur', slug: 'sulphur', county: 'Murray', zone: 2, page: true, lat: 34.5076, lng: -96.9683 },
-    { name: 'Lake Murray area', slug: 'lake-murray', county: null, zone: 2, page: false, lat: 34.07, lng: -97.07 },
-    { name: 'Lake Texoma area', slug: 'lake-texoma', county: null, zone: 2, page: false, lat: 33.865, lng: -96.9 },
+    { name: 'Lake Texoma area', slug: 'lake-texoma', county: null, zone: 2, page: false, lat: 33.9, lng: -96.75, label: 'below' },
   ],
 
   // ---------------------------------------------------------------
@@ -184,6 +185,9 @@ export const money = (n) => '$' + Number(n).toLocaleString('en-US', Number.isInt
 export const standardRental = site.rentals.find((r) => r.standard) || site.rentals[0];
 export const lowestPrice = Math.min(...site.rentals.map((r) => r.price));
 export const highestPrice = Math.max(...site.rentals.map((r) => r.price));
+/** "Carter, Love, Murray and Marshall counties" */
+export const countyList = site.counties.slice(0, -1).join(', ') + ' and ' + site.counties.at(-1) + ' counties';
+
 export const zone1Towns = site.towns.filter((t) => t.zone === 1);
 export const zone2Towns = site.towns.filter((t) => t.zone === 2);
 export const townPages = site.towns.filter((t) => t.page);

@@ -9,7 +9,7 @@
 // so it doesn't slow down the page. Street tiles: OpenStreetMap.
 // Without JavaScript the box shows a short note, and the town lists
 // next to the map still work.
-import { site, money } from '../config/site.js';
+import { site, money, countyList } from '../config/site.js';
 import counties from '../config/counties.geo.json';
 
 const pins = site.towns.map((t) => ({
@@ -18,7 +18,7 @@ const pins = site.towns.map((t) => ({
   lat: t.lat,
   lng: t.lng,
   area: !t.page,
-  labelLeft: !!t.labelLeft,
+  label: t.label || 'right',
   href: t.page ? `/service-area/${t.slug}/` : null,
   note: t.zone === 2 ? `Zone 2 · +${money(site.fees.zone2)} delivery` : 'Zone 1 · base price',
 }));
@@ -30,7 +30,7 @@ const { id = 'service-map' } = Astro.props;
     class="map"
     id={id}
     role="region"
-    aria-label="Map of our service area: Carter, Love and Murray counties, with a pin for each town by zone"
+    aria-label={`Map of our service area: ${countyList}, with a pin for each town by zone`}
     data-map={JSON.stringify(data)}
   >
     <p class="map-fallback">Map loading…</p>
@@ -72,7 +72,8 @@ const { id = 'service-map' } = Astro.props;
       interactive: false,
     }).addTo(map);
     // set the view before adding circles; extra room on the right for town names
-    map.fitBounds(area.getBounds(), { paddingTopLeft: [16, 16], paddingBottomRight: [130, 16] });
+    const right = Math.min(130, el.clientWidth * 0.12); // less room on phones so the counties stay big
+    map.fitBounds(area.getBounds(), { paddingTopLeft: [8, 8], paddingBottomRight: [right, 8] });
     counties.features.forEach((f: any) => {
       // county name sits in the west half of the county, away from the town pins
       const b = L.geoJSON(f).getBounds();
@@ -101,7 +102,7 @@ const { id = 'service-map' } = Astro.props;
         alt: p.name,
         icon: L.divIcon({
           className: '',
-          html: `<span class="pin z${p.zone}"></span><span class="pin-label${p.labelLeft ? ' left' : ''}">${p.name}</span>`,
+          html: `<span class="pin z${p.zone}"></span><span class="pin-label ${p.label}">${p.name}</span>`,
           iconSize: [18, 18],
           iconAnchor: [9, 9],
           popupAnchor: [0, -10],
@@ -134,7 +135,7 @@ const { id = 'service-map' } = Astro.props;
 <style>
   .service-map { margin: 0; }
   .map {
-    height: 440px;
+    height: 560px;
     border-radius: var(--radius);
     border: 1px solid var(--line);
     background: #e8e9e3;
@@ -167,6 +168,8 @@ const { id = 'service-map' } = Astro.props;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
   }
   .map :global(.pin-label.left) { left: auto; right: 22px; }
+  .map :global(.pin-label.below) { left: 50%; top: 24px; transform: translateX(-50%); }
+  @media (max-width: 599px) { .map :global(.pin-label) { font-size: 11px; padding: 3px 5px; } }
   .map :global(.county-label) {
     white-space: nowrap; transform: translate(-50%, -50%); width: max-content !important; height: auto !important;
     font: 800 15px/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase;

@@ -171,7 +171,7 @@ Then create an empty repository on GitHub and follow its "push an existing repos
 ### After launch: Google
 
 - Add the site in [Google Search Console](https://search.google.com/search-console) and submit `https://rentventure.com/sitemap.xml`.
-- Set up your [Google Business Profile](https://business.google.com) as a service-area business (Carter, Love and Murray counties) using the same name, phone and website.
+- Set up your [Google Business Profile](https://business.google.com) as a service-area business (Carter, Love, Murray and Marshall counties) using the same name, phone and website.
 - Check the business data with the [Rich Results Test](https://search.google.com/test/rich-results).
 
 ---

@@ -3,18 +3,18 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ServiceMap from '../../components/ServiceMap.astro';
-import { site, money, phoneHref, zone1Towns, zone2Towns } from '../../config/site.js';
+import { site, money, phoneHref, zone1Towns, zone2Towns, countyList } from '../../config/site.js';
 const zones = [
   { title: 'Zone 1', note: `${site.zone1Description}. Base price.`, towns: zone1Towns },
   { title: 'Zone 2', note: `${site.zone2Description}. Add ${money(site.fees.zone2)} for delivery.`, towns: zone2Towns },
 ];
 ---
 <Base
-  title="Service Area | Dumpster Rental in Carter, Love & Murray Counties | Venture Environmental"
-  description="Venture Environmental delivers 15-yard roll-off dumpsters to Ardmore, Springer, Lone Grove, Davis, Marietta, Thackerville, Sulphur, and the Lake Murray and Lake Texoma areas."
+  title="Service Area | Dumpster Rental in Carter, Love, Murray & Marshall Counties | Venture Environmental"
+  description="Venture Environmental delivers 15-yard roll-off dumpsters to Ardmore, Springer, Lone Grove, Davis, Marietta, Thackerville, Madill, Sulphur, and the Lake Murray and Lake Texoma areas."
 >
   <PageHead title="Service area">
-    <p class="lead">We're based in {site.city} and deliver across Carter, Love and Murray counties. What you pay depends on the zone.</p>
+    <p class="lead">We're based in {site.city} and deliver across {countyList}. What you pay depends on the zone.</p>
   </PageHead>
 
   <section class="section">

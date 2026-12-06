@@ -8,7 +8,7 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import ContactBand from '../components/ContactBand.astro';
 import ServiceMap from '../components/ServiceMap.astro';
-import { site, phoneHref, money, standardRental, lowestPrice } from '../config/site.js';
+import { site, phoneHref, money, standardRental, lowestPrice, countyList } from '../config/site.js';
 import { faqs } from '../config/faq.js';
 
 const d = site.dumpster;
@@ -27,7 +27,7 @@ const steps = [
 ---
 <Base
   title="Dumpster Rental in Ardmore & Southern Oklahoma | Venture Environmental"
-  description={`15-yard roll-off dumpster rentals in Carter, Love and Murray counties. From ${money(lowestPrice)} with 2 tons included. Posted prices, no surprise fees. Based in Springer, OK.`}
+  description={`15-yard roll-off dumpster rentals in ${countyList}. From ${money(lowestPrice)} with 2 tons included. Posted prices, no surprise fees. Based in Springer, OK.`}
 >
   <!-- ================= HERO ================= -->
   <section class="hero">
@@ -38,7 +38,7 @@ const steps = [
     <div class="wrap hero-inner">
       {site.prelaunch && <p class="launch">Opening {site.launchDate} · {money(o.launchDiscount)} off when you join the waitlist</p>}
       <h1>Dumpster rental <span class="mark">made easy.</span></h1>
-      <p class="hero-sub">15-yard roll-off dumpsters across Carter, Love and Murray counties, delivered from {site.city}. <strong>{money(standardRental.price)} for {standardRental.days} days</strong>, {standardRental.tonsIncluded} tons included.</p>
+      <p class="hero-sub">15-yard roll-off dumpsters across {countyList}, delivered from {site.city}. <strong>{money(standardRental.price)} for {standardRental.days} days</strong>, {standardRental.tonsIncluded} tons included.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/book/">{ctaLabel}</a>
         <a class="btn btn-ghost" href={phoneHref}><Icon name="phone" size={18} /> {site.phone}</a>
@@ -114,7 +114,7 @@ const steps = [
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">Service area</span>
-        <h2>Carter, Love &amp; Murray counties</h2>
+        <h2>{countyList}</h2>
         <p class="lead">Zone 1 towns pay the base price. Zone 2 towns add {money(f.zone2)} for delivery. <a href="/service-area/">See every town</a></p>
       </div>
       <ServiceMap id="home-map" />

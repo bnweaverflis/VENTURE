@@ -1,14 +1,14 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, phoneHref, townPages } from '../config/site.js';
+import { site, phoneHref, townPages, countyList } from '../config/site.js';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="about">
       <Logo height={64} />
-      <p>15-yard roll-off dumpster rentals for homeowners and contractors in Carter, Love and Murray counties.</p>
+      <p>15-yard roll-off dumpster rentals for homeowners and contractors in {countyList}.</p>
     </div>
     <div>
       <h2 class="fh">Quick links</h2>

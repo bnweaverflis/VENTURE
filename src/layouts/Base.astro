@@ -5,7 +5,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
-import { site, phoneIsPlaceholder, lowestPrice, highestPrice } from '../config/site.js';
+import { site, phoneIsPlaceholder, lowestPrice, highestPrice, countyList } from '../config/site.js';
 
 interface Props {
   title: string; // shown in the browser tab and Google results
@@ -25,7 +25,7 @@ const business = {
   '@type': 'LocalBusiness',
   '@id': site.url + '/#business',
   name: site.name,
-  description: `${site.tagline}. 15-yard roll-off dumpsters for homeowners and contractors in Carter, Love and Murray counties.`,
+  description: `${site.tagline}. 15-yard roll-off dumpsters for homeowners and contractors in ${countyList}.`,
   url: site.url,
   ...(phoneIsPlaceholder ? {} : { telephone: '+1-' + site.phone }),
   email: site.email,

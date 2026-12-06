@@ -120,7 +120,7 @@ export const townContent = {
       'Keep the load at or below the fill line. Overfilled cans can\'t be hauled safely.',
       'If you\'re close to the lake, see the Lake Texoma or Lake Murray area notes on our Service Area page.',
     ],
-    nearby: ['thackerville', 'ardmore', 'lone-grove'],
+    nearby: ['thackerville', 'madill', 'ardmore'],
   },
 
   thackerville: {
@@ -141,7 +141,28 @@ export const townContent = {
       'Planning a lake-house clean-out for a weekend? A 3-day rental may be all you need.',
       'Same-day delivery is sometimes available for an added fee. Call to check.',
     ],
-    nearby: ['marietta', 'ardmore', 'lone-grove'],
+    nearby: ['marietta', 'madill', 'ardmore'],
+  },
+
+  madill: {
+    title: 'Dumpster Rental in Madill, OK | Marshall County Roll-Off | Venture Environmental',
+    description:
+      'Rent a 15-yard roll-off dumpster in Madill, OK. Zone 2 delivery, 2 tons included, posted prices and no surprise fees. Serving Marshall County and Lake Texoma.',
+    intro:
+      'Madill is the Marshall County seat, east of Ardmore on US-70 and just north of Lake Texoma. It is in our Zone 2 delivery area, which adds a flat delivery charge to the posted price. The estimate on our booking page includes it automatically.',
+    projects: [
+      'House and garage clean-outs',
+      'Lake house and cabin clean-outs',
+      'Remodel and repair debris',
+      'Roof tear-offs (ask about the roofing rental)',
+      'Move-outs and rental turnovers',
+    ],
+    tips: [
+      'On rural properties, choose a spot with firm ground and a clear path for the truck.',
+      'Lake-area roads and drives can be narrow or steep. Tell us about gates, tight turns or low branches in your booking notes.',
+      'Keep the load at or below the fill line. Overfilled cans can\'t be hauled safely.',
+    ],
+    nearby: ['marietta', 'ardmore', 'thackerville'],
   },
 
   sulphur: {
