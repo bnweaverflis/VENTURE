@@ -5,8 +5,8 @@
 import fs from 'node:fs';
 import { feature } from 'topojson-client';
 
-// Oklahoma county FIPS codes: Carter 40019, Love 40085, Marshall 40095, Murray 40099
-const COUNTIES = { '40019': 'Carter', '40085': 'Love', '40095': 'Marshall', '40099': 'Murray' };
+// Oklahoma county FIPS codes: Carter 40019, Johnston 40069, Love 40085, Marshall 40095, Murray 40099
+const COUNTIES = { '40019': 'Carter', '40069': 'Johnston', '40085': 'Love', '40095': 'Marshall', '40099': 'Murray' };
 
 const topo = JSON.parse(fs.readFileSync('node_modules/us-atlas/counties-10m.json', 'utf8'));
 const all = feature(topo, topo.objects.counties);

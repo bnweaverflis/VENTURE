@@ -52,7 +52,7 @@ export const site = {
   email: 'hello@rentventure.com', // PLACEHOLDER — change to the real inbox
   city: 'Springer',
   state: 'OK',
-  counties: ['Carter', 'Love', 'Murray', 'Marshall'], // shaded on the map, used in page text
+  counties: ['Carter', 'Love', 'Murray', 'Marshall', 'Johnston'], // shaded on the map, used in page text
 
   // ---------------------------------------------------------------
   // LOGO & PHOTO
@@ -138,6 +138,7 @@ export const site = {
     { name: 'Marietta', slug: 'marietta', county: 'Love', zone: 2, page: true, lat: 33.937, lng: -97.117 },
     { name: 'Thackerville', slug: 'thackerville', county: 'Love', zone: 2, page: true, lat: 33.7937, lng: -97.1431 },
     { name: 'Madill', slug: 'madill', county: 'Marshall', zone: 2, page: true, lat: 34.0904, lng: -96.7717 },
+    { name: 'Tishomingo', slug: 'tishomingo', county: 'Johnston', zone: 2, page: true, lat: 34.2362, lng: -96.6786 },
     { name: 'Sulphur', slug: 'sulphur', county: 'Murray', zone: 2, page: true, lat: 34.5076, lng: -96.9683 },
     { name: 'Lake Texoma area', slug: 'lake-texoma', county: null, zone: 2, page: false, lat: 33.9, lng: -96.75, label: 'below' },
   ],
@@ -194,7 +195,7 @@ export const money = (n) => '$' + Number(n).toLocaleString('en-US', Number.isInt
 export const standardRental = site.rentals.find((r) => r.standard) || site.rentals[0];
 export const lowestPrice = Math.min(...site.rentals.map((r) => r.price));
 export const highestPrice = Math.max(...site.rentals.map((r) => r.price));
-/** "Carter, Love, Murray and Marshall counties" */
+/** e.g. "Carter, Love, Murray, Marshall and Johnston counties" */
 export const countyList = site.counties.slice(0, -1).join(', ') + ' and ' + site.counties.at(-1) + ' counties';
 
 export const zone1Towns = site.towns.filter((t) => t.zone === 1);

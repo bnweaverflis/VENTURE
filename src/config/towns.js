@@ -162,7 +162,28 @@ export const townContent = {
       'Lake-area roads and drives can be narrow or steep. Tell us about gates, tight turns or low branches in your booking notes.',
       'Keep the load at or below the fill line. Overfilled cans can\'t be hauled safely.',
     ],
-    nearby: ['marietta', 'ardmore', 'thackerville'],
+    nearby: ['tishomingo', 'marietta', 'ardmore'],
+  },
+
+  tishomingo: {
+    title: 'Dumpster Rental in Tishomingo, OK | Johnston County Roll-Off | Venture Environmental',
+    description:
+      'Rent a 15-yard roll-off dumpster in Tishomingo, OK. Zone 2 delivery, 2 tons included, posted prices and no surprise fees. Serving Johnston County.',
+    intro:
+      'Tishomingo is the Johnston County seat, east of Ardmore on OK-199. It is in our Zone 2 delivery area, which adds a flat delivery charge to the posted price. The estimate on our booking page includes it automatically.',
+    projects: [
+      'House and garage clean-outs',
+      'Remodel and repair debris',
+      'Roof tear-offs (ask about the roofing rental)',
+      'Farm, barn and shop clean-ups',
+      'Move-outs and rental turnovers',
+    ],
+    tips: [
+      'On rural properties, choose a spot with firm ground and a clear path for the truck.',
+      'Tell us about gates, tight turns, low wires or soft ground in your booking notes.',
+      'Keep the load at or below the fill line. Overfilled cans can\'t be hauled safely.',
+    ],
+    nearby: ['madill', 'ardmore', 'sulphur'],
   },
 
   sulphur: {
