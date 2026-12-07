@@ -6,7 +6,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { site, money, standardRental, countyList } from '../src/config/site.js';
+import { site, money, standardRental } from '../src/config/site.js';
 
 const root = process.cwd();
 const b64 = (p) => fs.readFileSync(path.join(root, 'public', p)).toString('base64');
@@ -21,7 +21,7 @@ const og = `<!doctype html><html><head>${fonts}<style>
  h1{margin:0;font:800 64px/1 'Barlow Condensed';text-transform:uppercase}
  p{margin:16px 0 0;font-size:26px;color:#cfcfcf}
 </style></head><body><div class="text"><img src="${logo}" style="width:360px">
-<div><h1>15-yard dumpster rentals</h1><p>${money(standardRental.price)} for ${standardRental.days} days · ${countyList}</p></div></div>
+<div><h1>15-yard dumpster rentals</h1><p>${money(standardRental.price)} for ${standardRental.days} days · Southern Oklahoma</p></div></div>
 <div class="photo"></div></body></html>`;
 
 const browser = await chromium.launch();

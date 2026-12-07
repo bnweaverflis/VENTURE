@@ -75,7 +75,7 @@ export const site = {
   },
   photo: {
     file: '/images/dumpster', // dumpster-640.webp, dumpster-960.webp, ...
-    alt: 'Venture Environmental 15-yard roll-off dumpster, black with a yellow top rail, parked on a driveway',
+    alt: 'Venture Environmental 15-yard roll-off dumpster, black with a yellow top rail, lettered with 580-217-3131 and RentVenture.com',
     width: 1200,
     height: 896,
   },
