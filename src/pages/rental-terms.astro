@@ -12,6 +12,8 @@ const zone2 = zone2Towns.map((t) => t.name).join(', ');
 const cancelHours = site.cancelNoticeHours;
 const venue = 'Carter'; // county where disputes are handled (where the business is based)
 const updated = 'December 2026';
+// section numbers after the on-time promise shift down by one if it's turned off
+const n = (num: number) => (site.lateCredit > 0 ? num : num - 1);
 const roofing = site.rentals.find((r) => r.id === 'roofing');
 ---
 <Base
@@ -81,17 +83,25 @@ const roofing = site.rentals.find((r) => r.id === 'roofing');
         <li>Only one discount applies per rental. Discounts have no cash value.</li>
       </ul>
 
-      <h2 id="liability">11. Responsibility and limits</h2>
-      <p>You agree to use the dumpster safely and lawfully, keep children and pets away from it, and not climb into it. You're responsible for what goes into it and for any injury or damage caused by how it's loaded or used while it's at your property, except where we were at fault.</p>
-      <p>We're not responsible for delays caused by weather, road conditions, landfill closures or other things outside our control. If we're responsible for a problem with your rental, the most we owe you is the amount you paid for that rental, unless the law requires otherwise.</p>
+      {site.lateCredit > 0 && (
+        <>
+          <h2 id="on-time">11. Our on-time promise</h2>
+          <p>When we confirm your booking, we give you a delivery window. If our truck arrives after the end of that window, we take {money(site.lateCredit)} off your rental. You don't have to ask; we'll apply it to your bill.</p>
+          <p>It doesn't apply if the delay is caused by severe weather, road closures, or a spot that's blocked or not ready when we arrive, or if you change the delivery time. One credit per rental.</p>
+        </>
+      )}
 
-      <h2 id="law">12. Oklahoma law</h2>
+      <h2 id="liability">{n(12)}. Responsibility and limits</h2>
+      <p>You agree to use the dumpster safely and lawfully, keep children and pets away from it, and not climb into it. You're responsible for what goes into it and for any injury or damage caused by how it's loaded or used while it's at your property, except where we were at fault.</p>
+      <p>{site.lateCredit > 0 ? 'Apart from the on-time promise above, we' : 'We'}'re not responsible for delays caused by weather, road conditions, landfill closures or other things outside our control. If we're responsible for a problem with your rental, the most we owe you is the amount you paid for that rental, unless the law requires otherwise.</p>
+
+      <h2 id="law">{n(13)}. Oklahoma law</h2>
       <p>These terms are governed by Oklahoma law. Any dispute will be handled in the courts of {venue} County, Oklahoma.</p>
 
-      <h2 id="changes">13. Changes to these terms</h2>
+      <h2 id="changes">{n(14)}. Changes to these terms</h2>
       <p>We may update these terms. The version posted on this page when you book is the one that applies to your rental.</p>
 
-      <h2 id="contact">14. Contact</h2>
+      <h2 id="contact">{n(15)}. Contact</h2>
       <p>{site.legalName}, {site.city}, {site.state}. Phone <a href={phoneHref}>{site.phone}</a>. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </div>
   </section>

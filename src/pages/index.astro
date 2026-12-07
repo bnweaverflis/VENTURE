@@ -43,6 +43,9 @@ const steps = [
         <a class="btn btn-primary" href="/book/">{ctaLabel}</a>
         <a class="btn btn-ghost" href={phoneHref}><Icon name="phone" size={18} /> {site.phone}</a>
       </div>
+      {site.lateCredit > 0 && (
+        <p class="hero-promise"><Icon name="clock" size={18} /> On time, or {money(site.lateCredit)} off. <a href="/rental-terms/#on-time">How it works</a></p>
+      )}
     </div>
   </section>
 
@@ -171,6 +174,9 @@ const steps = [
   .launch { display: inline-block; background: var(--pink); color: var(--black); font-weight: 700; font-size: .9rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px; }
   .hero-sub { font-size: 1.15rem; max-width: 32em; margin: 0 0 28px; color: #f0f0f0; }
   .hero-sub strong { color: var(--white); }
+  .hero-promise { margin: 22px 0 0; font-weight: 600; color: var(--white); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .hero-promise :global(svg) { color: var(--pink); }
+  .hero-promise a { color: #f0f0f0; font-weight: 400; }
   .hero .btn :global(svg), .btn :global(svg) { vertical-align: -3px; margin-right: 4px; }
   @media (min-width: 900px) { .hero-inner { padding: 120px var(--gutter) 128px; } }
 

@@ -15,7 +15,7 @@ const names = (list) => list.map((t) => t.name).join(', ');
   description={`Posted prices for 15-yard roll-off dumpster rentals in southern Oklahoma: 3, 7 and 14 days from ${money(lowestPrice)}, 2 tons included. Every fee listed.`}
 >
   <PageHead title="Pricing">
-    <p class="lead">One {d.size} dumpster ({d.lengthFt} × {d.widthFt} × {d.heightFt} ft). Delivery is included in Zone 1 towns. Every fee that could apply is listed below.</p>
+    <p class="lead">One {d.size} dumpster ({d.lengthFt} × {d.widthFt} × {d.heightFt} ft). Delivery is included in Zone 1 towns. Every fee that could apply is listed below.{site.lateCredit > 0 && <> And if we miss your delivery window, we take {money(site.lateCredit)} off.</>}</p>
   </PageHead>
 
   <section class="section">

@@ -68,7 +68,7 @@ export const faqs = [
   {
     topic: 'Delivery',
     q: 'When will you deliver?',
-    a: `<p>We give you a delivery window and show up inside it, and we text you when the truck is on the way. Same-day delivery is ${money(f.sameDay)} extra when available.</p>`,
+    a: `<p>We give you a delivery window and text you when the truck is on the way. If we miss your window, we take ${money(site.lateCredit)} off your rental. Same-day delivery is ${money(f.sameDay)} extra when available.</p>`,
   },
   {
     topic: 'Delivery',

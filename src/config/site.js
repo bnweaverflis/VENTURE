@@ -118,6 +118,9 @@ export const site = {
     contractorDiscountAfter: 3,
     launchDiscountDays: 90, // launch discount must be booked within this many days after opening
   },
+  // On-time promise: $ off the rental if we miss the delivery window.
+  // Set to 0 to turn the promise off everywhere on the site.
+  lateCredit: 25,
   // Free cancel/reschedule up to this many hours before delivery
   cancelNoticeHours: 24,
 
@@ -176,7 +179,7 @@ export const site = {
   promises: [
     { icon: 'dollar', title: 'Posted prices', text: 'Every rental price and every fee is on this site, with the exact dollar amount.' },
     { icon: 'shield', title: 'No surprise fees', text: 'If a fee could apply, you can read about it before you book. Nothing extra gets added.' },
-    { icon: 'clock', title: 'On-time delivery windows', text: 'You get a delivery window, and we show up inside it.' },
+    { icon: 'clock', title: 'On time, or $25 off', text: 'You get a delivery window. If we miss it, we take $25 off your rental.' }, // keep in step with lateCredit
     { icon: 'message', title: 'Text updates', text: 'We text you when the truck is on the way.' },
     { icon: 'sparkle', title: 'Clean cans', text: 'Our dumpsters show up clean, not caked with the last job.' },
     { icon: 'home', title: 'Driveway protection', text: 'We set boards under the can to help protect your driveway.' },
