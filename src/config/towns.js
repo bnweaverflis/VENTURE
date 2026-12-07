@@ -102,6 +102,27 @@ export const townContent = {
     nearby: ['springer', 'sulphur', 'ardmore'],
   },
 
+  dickson: {
+    title: 'Dumpster Rental in Dickson, OK | 15-Yard Roll-Off | Venture Environmental',
+    description:
+      'Roll-off dumpster rental in Dickson, OK. 15-yard can from $275 with 2 tons included, posted prices, and boards under the can to protect your driveway.',
+    intro:
+      'Dickson is in Carter County, just east of Ardmore on OK-199. It falls within our base-price zone, so there is no added delivery charge.',
+    projects: [
+      'House and garage clean-outs',
+      'Remodel and repair debris',
+      'Roof tear-offs (ask about the roofing rental)',
+      'Farm, barn and shop clean-ups',
+      'Move-outs and rental turnovers',
+    ],
+    tips: [
+      'On rural properties, choose a spot with firm ground and a clear path for the truck.',
+      'Tell us about gates, tight turns, low wires or soft ground in your booking notes.',
+      'Keep the load at or below the fill line. Overfilled cans can\'t be hauled safely.',
+    ],
+    nearby: ['ardmore', 'tishomingo', 'madill'],
+  },
+
   marietta: {
     title: 'Dumpster Rental in Marietta, OK | Love County Roll-Off | Venture Environmental',
     description:
@@ -183,7 +204,7 @@ export const townContent = {
       'Tell us about gates, tight turns, low wires or soft ground in your booking notes.',
       'Keep the load at or below the fill line. Overfilled cans can\'t be hauled safely.',
     ],
-    nearby: ['madill', 'ardmore', 'sulphur'],
+    nearby: ['dickson', 'madill', 'ardmore'],
   },
 
   sulphur: {

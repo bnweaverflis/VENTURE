@@ -122,7 +122,7 @@ export const site = {
   // SERVICE AREA
   // zone: 1 = base price, 2 = base price + fees.zone2
   // lat/lng place the town's pin on the service area map
-  //       (label: 'left' or 'below' moves the name if it overlaps another)
+  //       (label: 'left', 'above' or 'below' moves the name if it overlaps another)
   //       (the lake entries are approximate, for the general area)
   // page: true creates a page at /service-area/<slug>/
   //       (the text for each town page lives in src/config/towns.js)
@@ -130,10 +130,11 @@ export const site = {
   zone1Description: 'Closest to Springer by road',
   zone2Description: 'Farther out, including the Lake Texoma area',
   towns: [
-    { name: 'Ardmore', slug: 'ardmore', county: 'Carter', zone: 1, page: true, lat: 34.1743, lng: -97.1436 },
+    { name: 'Ardmore', slug: 'ardmore', county: 'Carter', zone: 1, page: true, lat: 34.1743, lng: -97.1436, label: 'above' },
     { name: 'Springer', slug: 'springer', county: 'Carter', zone: 1, page: true, lat: 34.3082, lng: -97.138 },
     { name: 'Lone Grove', slug: 'lone-grove', county: 'Carter', zone: 1, page: true, lat: 34.1754, lng: -97.2631, label: 'left' },
     { name: 'Davis', slug: 'davis', county: 'Murray', zone: 1, page: true, lat: 34.5537, lng: -97.1189 },
+    { name: 'Dickson', slug: 'dickson', county: 'Carter', zone: 1, page: true, lat: 34.1876, lng: -96.9856 },
     { name: 'Lake Murray area', slug: 'lake-murray', county: null, zone: 1, page: false, lat: 34.07, lng: -97.07, label: 'left' },
     { name: 'Marietta', slug: 'marietta', county: 'Love', zone: 2, page: true, lat: 33.937, lng: -97.117 },
     { name: 'Thackerville', slug: 'thackerville', county: 'Love', zone: 2, page: true, lat: 33.7937, lng: -97.1431 },

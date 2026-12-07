@@ -169,6 +169,7 @@ const { id = 'service-map' } = Astro.props;
   }
   .map :global(.pin-label.left) { left: auto; right: 22px; }
   .map :global(.pin-label.below) { left: 50%; top: 24px; transform: translateX(-50%); }
+  .map :global(.pin-label.above) { left: 50%; top: auto; bottom: 24px; transform: translateX(-50%); }
   @media (max-width: 599px) { .map :global(.pin-label) { font-size: 11px; padding: 3px 5px; } }
   .map :global(.county-label) {
     white-space: nowrap; transform: translate(-50%, -50%); width: max-content !important; height: auto !important;
