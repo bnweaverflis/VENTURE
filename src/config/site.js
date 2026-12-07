@@ -36,6 +36,12 @@ export const site = {
   // ---------------------------------------------------------------
   formEndpoint: '',
 
+  // Meta (Facebook) Pixel ID for ad tracking, e.g. '123456789012345'.
+  // Find it in Meta Events Manager -> Data sources. Leave '' to turn it off.
+  // When set: every page reports a PageView, and a waitlist sign-up
+  // reports a Lead. The privacy policy updates itself to mention it.
+  facebookPixelId: '',
+
   // ---------------------------------------------------------------
   // BUSINESS & CONTACT
   // ---------------------------------------------------------------

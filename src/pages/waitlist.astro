@@ -1,0 +1,291 @@
+---
+// WAITLIST LANDING PAGE for the Facebook ads ("First 25 get $50 off")
+// URL: rentventure.com/waitlist/
+//
+// Built for phones first: the offer, the photo and the "Claim" button are
+// visible without scrolling. No prices on this page (on purpose). The
+// usual site header/footer are hidden so nothing distracts from signing up.
+//
+// Edit the words in the WAITLIST object below. Phone and the form address
+// come from src/config/site.js. Sign-ups go to site.formEndpoint (Formspree)
+// with a timestamp, so you can see who the first 25 were. If the Facebook
+// Pixel ID is set in site.js, a sign-up is reported to Facebook as a "Lead".
+//
+// Product photo: put the cut-out dumpster at public/images/can_cut2.png and
+// it's used automatically. Until then the regular dumpster photo is shown.
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import SmsConsent from '../components/SmsConsent.astro';
+import { site, phoneHref } from '../config/site.js';
+
+const WAITLIST = {
+  launch: 'March 1, 2027',
+  spots: 25,
+  discount: '$50',
+  area: 'Carter, Love & Murray counties',
+  based: 'Locally owned · Ardmore, OK',
+  phone: '(580) 217-3131',
+  uses: ['Cleanouts & moves', 'Remodels & roofing', 'Land & yard cleanup', 'Flat-rate pricing'],
+  // "What's it for?" choices on the form
+  purposes: ['Cleanout or move', 'Remodel', 'Roofing', 'Land or yard cleanup', 'Something else'],
+  // "When will you need it?" choices on the form
+  timing: ['As soon as you open (March 2027)', 'Spring 2027', 'Summer 2027', 'Later in 2027', 'Not sure yet'],
+};
+
+// Towns in the three counties on the ad, from site.js
+const counties = ['Carter', 'Love', 'Murray'];
+const towns = site.towns.filter((t) => counties.includes(t.county) || t.slug === 'lake-murray').map((t) => t.name);
+
+const cutout = fs.existsSync(path.join(process.cwd(), 'public/images/can_cut2.png'));
+const phoneDigits = '+1' + site.phone.replace(/\D/g, '');
+---
+<Base
+  title="First 25 Get $50 Off | Join the Waitlist | Venture Environmental"
+  description={`15-yard roll-off dumpster rentals in ${WAITLIST.area}, Oklahoma. Launching ${WAITLIST.launch}. The first ${WAITLIST.spots} people on the waitlist get ${WAITLIST.discount} off their first rental.`}
+  ogImage="/images/og-waitlist.png"
+  bare
+  businessSchema={false}
+>
+  <Fragment slot="head">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" media="print" onload="this.media='all'" />
+    <meta name="theme-color" content="#CCDB2C" />
+  </Fragment>
+
+  <div class="wl">
+    <!-- ============ HERO (yellow) ============ -->
+    <section class="hero">
+      <div class="inner">
+        <div class="top">
+          <img class="logo" src="/assets/logo/venture-logo-black.svg" width="186" height="70" alt="Venture Environmental" />
+          <a class="call" href={phoneHref}>Call {WAITLIST.phone}</a>
+        </div>
+
+        <div class="hero-grid">
+          <div class="copy">
+            <span class="sticker">First {WAITLIST.spots} only</span>
+            <h1>
+              <span class="h-small">Join the waitlist and get</span>
+              <span class="big">{WAITLIST.discount} off</span>
+              <span class="h-small">your first dumpster rental</span>
+            </h1>
+            <p class="sub">15-yard roll-offs · Launching {WAITLIST.launch}</p>
+            <a class="cta" href="#signup">Claim my {WAITLIST.discount} off</a>
+          </div>
+
+          <div class="photo">
+            {cutout ? (
+              <img src="/images/can_cut2.png" alt="Venture Environmental 15-yard roll-off dumpster" width="1200" height="700" fetchpriority="high" />
+            ) : (
+              <picture>
+                <source type="image/webp" srcset={`${site.photo.file}-640.webp 640w, ${site.photo.file}-960.webp 960w`} sizes="(min-width: 900px) 520px, 100vw" />
+                <img class="framed" src={`${site.photo.file}-960.jpg`} alt="Venture Environmental 15-yard roll-off dumpster" width={site.photo.width} height={site.photo.height} fetchpriority="high" />
+              </picture>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGN-UP FORM (black bar, pink stripe) ============ -->
+    <section class="bar signup" id="signup">
+      <div class="inner narrow">
+        <h2>Save your spot</h2>
+        <p class="bar-sub">Takes 30 seconds. No payment, no commitment.</p>
+
+        <div class="wl-card">
+          <form class="form" action={site.formEndpoint} method="POST" data-ajax data-fb-event="Lead" data-phone={phoneDigits} data-phone-label={WAITLIST.phone}>
+            <input type="hidden" name="_subject" value={`Waitlist sign-up: First ${WAITLIST.spots} get ${WAITLIST.discount} off`} />
+            <input type="hidden" name="form" value="first-25-waitlist" />
+            <input type="hidden" name="offer" value={`First ${WAITLIST.spots} get ${WAITLIST.discount} off`} />
+            <input type="hidden" name="submitted_at" value="" />
+            <input type="hidden" name="submitted_local" value="" />
+
+            <div class="field"><label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label><input id="wl-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="wl-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="wl-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></div>
+            <div class="field"><label for="wl-email">Email <span class="hint">Optional</span></label><input id="wl-email" name="email" type="email" autocomplete="email" /></div>
+            <div class="field">
+              <label for="wl-town">Town <span class="req" aria-hidden="true">*</span></label>
+              <select id="wl-town" name="town" required>
+                <option value="">Choose your town</option>
+                {towns.map((t) => <option value={t}>{t}</option>)}
+                <option value="Other">Somewhere else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wl-use">What's it for? <span class="req" aria-hidden="true">*</span></label>
+              <select id="wl-use" name="purpose" required>
+                <option value="">Choose one</option>
+                {WAITLIST.purposes.map((p) => <option value={p}>{p}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="wl-when">When will you need it? <span class="req" aria-hidden="true">*</span></label>
+              <select id="wl-when" name="timing" required>
+                <option value="">Choose one</option>
+                {WAITLIST.timing.map((p) => <option value={p}>{p}</option>)}
+              </select>
+            </div>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <SmsConsent />
+            <p class="form-status" role="alert" tabindex="-1" hidden></p>
+            <button class="cta full" type="submit">Get my {WAITLIST.discount} off</button>
+          </form>
+          <div class="form-success" tabindex="-1" hidden>
+            <span class="sticker small">You're in</span>
+            <p class="thanks">You're on the list. If you're one of the first {WAITLIST.spots}, your {WAITLIST.discount} off is locked in. We'll reach out before {WAITLIST.launch.replace(', 2027', '')}.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how">
+      <div class="inner">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><strong>We drop it</strong></li>
+          <li><span class="num">2</span><strong>You fill it</strong></li>
+          <li><span class="num">3</span><strong>We haul it</strong></li>
+        </ol>
+        <ul class="uses">{WAITLIST.uses.map((u) => <li>{u}</li>)}</ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICE AREA + LAUNCH ============ -->
+    <section class="bar area">
+      <div class="inner">
+        <span class="sticker">Launching {WAITLIST.launch}</span>
+        <h2>Serving {WAITLIST.area}, Oklahoma</h2>
+        <p class="bar-sub">{WAITLIST.based}</p>
+        <a class="cta" href="#signup">Join the waitlist</a>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="foot">
+      <div class="inner">
+        <img src="/assets/logo/venture-logo-color.svg" width="212" height="80" alt="Venture Environmental" loading="lazy" />
+        <p><a href={phoneHref}>{WAITLIST.phone}</a></p>
+        <p>{WAITLIST.area}, Oklahoma</p>
+        <p class="legal">© {new Date().getFullYear()} {site.legalName} · <a href="/privacy/">Privacy policy</a> · <a href="/">RentVenture.com</a></p>
+      </div>
+    </footer>
+  </div>
+</Base>
+<script>import '../scripts/forms.js';</script>
+
+<style>
+  /* Colors and font for this page only (exact hex from the logo files) */
+  .wl {
+    --y: #ccdb2c;
+    --p: #e1257e;
+    --k: #0c0d0c;
+    --head: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+    background: var(--k);
+    color: #fff;
+  }
+  .inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .narrow { max-width: 560px; }
+  h1, h2 { font-family: var(--head); font-weight: 400; text-transform: uppercase; letter-spacing: 0; line-height: 1.02; margin: 0; }
+
+  /* buttons */
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 56px; padding: 0 28px; border: 0; border-radius: 0;
+    background: var(--p); color: var(--k);
+    /* Archivo Black has one (very heavy) weight; 700 + no synthesis keeps it
+       looking the same but counts as large bold text for contrast (pink is 4.4:1) */
+    font: 700 1.2rem/1 var(--head); font-synthesis: none; text-transform: uppercase; text-decoration: none;
+    box-shadow: 5px 5px 0 var(--k); cursor: pointer;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .cta:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--k); }
+  .cta:active { transform: translate(5px, 5px); box-shadow: none; }
+  .cta.full { width: 100%; }
+  .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* pink sticker tags */
+  .sticker {
+    display: inline-block; background: var(--p); color: var(--k);
+    font: 700 1.2rem/1 var(--head); font-synthesis: none; text-transform: uppercase;
+    padding: 9px 14px 8px; transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--k);
+  }
+  .sticker.small { transform: rotate(2deg); }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--y); color: var(--k); padding: 14px 0 30px; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { height: 46px; width: auto; display: block; }
+  .call { color: var(--k); font-weight: 700; font-size: .95rem; text-decoration: none; border-bottom: 3px solid var(--p); white-space: nowrap; }
+  .hero-grid { display: grid; gap: 8px; margin-top: 18px; }
+  .copy .sticker { margin-bottom: 14px; }
+  h1 { color: var(--k); }
+  .h-small { display: block; font-size: clamp(1.3rem, 6vw, 2.2rem); }
+  .big {
+    display: block; font-size: clamp(3.6rem, 19vw, 8.5rem); line-height: .95; margin: 6px 0 10px;
+    text-shadow: 10px 10px 0 var(--p);
+  }
+  .sub { font-weight: 600; margin: 14px 0 18px; font-size: 1.05rem; }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo .framed { border: 4px solid var(--k); box-shadow: 8px 8px 0 var(--p); max-height: 46vh; object-fit: cover; }
+  @media (max-width: 899px) {
+    /* phones: offer and button first, then a short photo, all on the first screen */
+    .photo { margin: 14px 8px 0 0; }
+    .photo .framed { aspect-ratio: 16 / 7; }
+    .h-small { font-size: clamp(1.15rem, 5.6vw, 1.6rem); }
+    .sub { margin: 10px 0 14px; font-size: .98rem; }
+    .copy .sticker { margin-bottom: 10px; }
+    .hero-grid { margin-top: 12px; }
+  }
+  @media (min-width: 900px) {
+    .hero { padding: 22px 0 56px; }
+    .logo { height: 60px; }
+    .hero-grid { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; margin-top: 36px; }
+  }
+
+  /* ---------- black bars with pink top stripe ---------- */
+  .bar { background: var(--k); border-top: 8px solid var(--p); padding: 44px 0 52px; }
+  .bar h2 { font-size: clamp(2rem, 8vw, 3rem); color: #fff; }
+  .bar-sub { color: #d6d6d6; margin: 10px 0 22px; }
+
+  /* form card */
+  .wl-card { background: #fff; color: var(--k); padding: 22px 18px; border: 4px solid var(--y); box-shadow: 8px 8px 0 var(--p); }
+  .form { display: grid; gap: 14px; }
+  .field label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; min-height: 52px; padding: 0 14px; font: inherit; font-size: 16px;
+    border: 2px solid var(--k); border-radius: 0; background-color: #fff; color: var(--k);
+  }
+  .field input:focus, .field select:focus { outline: 3px solid var(--p); outline-offset: 0; }
+  .req { color: var(--p); }
+  .hint { font-weight: 400; color: #555; font-size: .85rem; }
+  .wl-card :global(.consent) { color: #555; }
+  .form-success { text-align: left; }
+  .thanks { font: 400 1.35rem/1.25 var(--head); text-transform: none; margin: 16px 0 4px; }
+
+  /* ---------- how it works ---------- */
+  .how { background: var(--y); color: var(--k); padding: 44px 0 48px; }
+  .how h2 { font-size: clamp(2rem, 8vw, 3rem); }
+  .steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .steps li { display: flex; align-items: center; gap: 14px; background: var(--k); color: #fff; padding: 14px 16px; border-top: 5px solid var(--p); }
+  .steps strong { font: 400 1.5rem/1 var(--head); text-transform: uppercase; }
+  .num { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: var(--y); color: var(--k); font: 400 1.4rem/1 var(--head); }
+  .uses { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .uses li { border: 3px solid var(--k); padding: 8px 12px; font-weight: 700; background: #fff; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ---------- area ---------- */
+  .area .sticker { margin-bottom: 18px; }
+
+  /* ---------- footer ---------- */
+  .foot { background: var(--k); border-top: 1px solid #2a2a2a; padding: 36px 0 40px; text-align: center; color: #d6d6d6; }
+  .foot img { height: 70px; width: auto; margin: 0 auto 14px; display: block; }
+  .foot p { margin: 6px 0; }
+  .foot a { color: #fff; }
+  .foot p:nth-of-type(1) a { color: var(--y); font: 400 1.4rem var(--head); text-decoration: none; }
+  .legal { font-size: .8rem; margin-top: 18px !important; color: #9a9a9a; }
+
+</style>

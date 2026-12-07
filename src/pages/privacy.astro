@@ -4,9 +4,10 @@
 //   - forms send through Formspree (site.formEndpoint)
 //   - hosted on Vercel
 //   - fonts from Google Fonts, map tiles from OpenStreetMap
-//   - no analytics, ads or tracking cookies
-// If you add any of those later (Google Analytics, Facebook pixel, a
-// payment or texting service), update this page to say so.
+//   - no analytics; the Meta (Facebook) Pixel only when
+//     site.facebookPixelId is set (sections 1 and 4 switch automatically)
+// If you add anything else later (Google Analytics, a payment or texting
+// service), update this page to say so.
 // When a lawyer has reviewed it, set privacyDraft: false in site.js.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -34,7 +35,9 @@ const updated = 'December 2026';
       <h2 id="collect">1. What we collect</h2>
       <p><strong>What you type into our forms.</strong> Depending on the form: your name, phone number, email, town, delivery address, rental choice and dates, and any notes you add.</p>
       <p><strong>When you call, text or email us.</strong> Your phone number or email address and what you tell us.</p>
-      <p><strong>Basic technical information.</strong> Like any website, the companies that host and serve this site receive your IP address and browser type when pages load (see section 4). We don't run analytics, advertising or tracking cookies on this site.</p>
+      <p><strong>Basic technical information.</strong> Like any website, the companies that host and serve this site receive your IP address and browser type when pages load (see section 4). {site.facebookPixelId
+          ? "We don't run analytics on this site. We do use the Meta (Facebook) Pixel to see whether our Facebook and Instagram ads lead to sign-ups (see section 4)."
+          : "We don't run analytics, advertising or tracking cookies on this site."}</p>
 
       <h2 id="use">2. How we use it</h2>
       <ul>
@@ -59,6 +62,9 @@ const updated = 'December 2026';
       <ul>
         <li><strong>Formspree</strong> receives what you send through our forms and delivers it to us.</li>
         <li><strong>Vercel</strong> hosts this website.</li>
+        {site.facebookPixelId && (
+          <li><strong>Meta (Facebook)</strong>: our pages load the Meta Pixel, which tells Meta that a page was viewed and when someone joins our waitlist, so we can measure our ads. Meta may use cookies and connect this to your Facebook or Instagram account under <a href="https://www.facebook.com/privacy/policy/">its own privacy policy</a>. We don't send Meta the details you type into our forms. You can control ad settings in your Facebook or Instagram account.</li>
+        )}
         <li><strong>Google Fonts</strong> serves the fonts on this site, and <strong>OpenStreetMap</strong> serves the map on our service area pages. Your browser contacts them directly, so they receive your IP address.</li>
         <li>The companies we use for business phone and texting, card payments, and scheduling, once we open. They use your information only to provide those services to us.</li>
       </ul>

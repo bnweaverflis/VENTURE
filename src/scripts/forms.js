@@ -30,6 +30,13 @@ document.querySelectorAll('form[data-ajax]').forEach((form) => {
       return;
     }
 
+    // Record when this was sent (used to know who the first 25 were)
+    const now = new Date();
+    form.querySelectorAll('input[name="submitted_at"]').forEach((el) => (el.value = now.toISOString()));
+    form.querySelectorAll('input[name="submitted_local"]').forEach(
+      (el) => (el.value = now.toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'medium' }) + ' Central')
+    );
+
     const label = button.textContent;
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -40,6 +47,8 @@ document.querySelectorAll('form[data-ajax]').forEach((form) => {
         headers: { Accept: 'application/json' },
       });
       if (!res.ok) throw new Error('Bad response ' + res.status);
+      // Tell the Facebook Pixel (if it's on) that someone signed up
+      if (form.dataset.fbEvent && typeof window.fbq === 'function') window.fbq('track', form.dataset.fbEvent);
       // Success: hide the fields, show the thank-you message
       const ok = form.parentElement.querySelector('.form-success');
       form.hidden = true;
