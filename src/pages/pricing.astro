@@ -2,6 +2,7 @@
 // PRICING PAGE. All numbers come from src/config/site.js
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import PriceCalculator from '../components/PriceCalculator.astro';
 import { site, money, standardRental, lowestPrice, zone1Towns, zone2Towns } from '../config/site.js';
 const f = site.fees;
 const d = site.dumpster;
@@ -36,6 +37,17 @@ const names = (list) => list.map((t) => t.name).join(', ');
       <p class="muted small" style="margin-top:14px">
         Prices above are for {names(zone1Towns)}. {names(zone2Towns)} add {money(f.zone2)} for delivery.
       </p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Price calculator</span>
+        <h2>What will my rental cost?</h2>
+        <p class="lead">Slide to how long you need it and about how much you'll throw away. We'll pick the cheapest option and show every charge.</p>
+      </div>
+      <PriceCalculator />
     </div>
   </section>
 
