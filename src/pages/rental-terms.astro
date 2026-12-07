@@ -1,11 +1,17 @@
 ---
 // RENTAL TERMS (DRAFT, needs legal review before launch)
-// Anything inside <mark class="tbd"> is a decision you still need to make.
+// The business decisions (clock, cancellation, payment, discounts, damage)
+// are filled in with common industry practice; numbers come from site.js.
 // When a lawyer has reviewed this page, set termsDraft: false in site.js.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site, money } from '../config/site.js';
+import { site, money, phoneHref, zone2Towns } from '../config/site.js';
 const f = site.fees;
+const o = site.offers;
+const zone2 = zone2Towns.map((t) => t.name).join(', ');
+const cancelHours = site.cancelNoticeHours;
+const venue = 'Carter'; // county where disputes are handled (where the business is based)
+const updated = 'December 2026';
 const roofing = site.rentals.find((r) => r.id === 'roofing');
 ---
 <Base
@@ -20,52 +26,73 @@ const roofing = site.rentals.find((r) => r.id === 'roofing');
       {site.termsDraft && (
         <div class="draft" role="note">
           <strong>DRAFT: for legal review.</strong> These terms have not been reviewed by an attorney and are not final.
-          Highlighted items are still being decided.
         </div>
       )}
 
+      <p class="muted">Last updated {updated}</p>
+      <p>These terms apply to every dumpster rental from {site.legalName} ("we", "us"). By booking, you ("you", the customer) agree to them. We've written them in plain English. If anything is unclear, call us before you book.</p>
+
       <h2 id="rental">1. The rental</h2>
-      <p>You're renting one {site.dumpster.size} roll-off dumpster ({site.dumpster.lengthFt}' L × {site.dumpster.widthFt}' W × {site.dumpster.heightFt}' H) from {site.name} for the rental period you choose:</p>
+      <p>You're renting one {site.dumpster.size} roll-off dumpster ({site.dumpster.lengthFt}' L × {site.dumpster.widthFt}' W × {site.dumpster.heightFt}' H) for the rental period you choose:</p>
       <ul>
         {site.rentals.map((r) => <li>{r.label}: {money(r.price)}, {r.tonsIncluded} tons included</li>)}
       </ul>
-      <p>Delivery to Zone 2 towns ({site.towns.filter((t) => t.zone === 2).map((t) => t.name).join(', ')}) adds {money(f.zone2)}. Same-day delivery, when available, adds {money(f.sameDay)}.</p>
-      <p>The rental period starts on the delivery day. <mark class="tbd">[To decide: does the delivery day count as day 1? When does the period end: at the pickup request or the pickup itself?]</mark></p>
+      <p>Delivery to Zone 2 towns ({zone2}) adds {money(f.zone2)}. Same-day delivery, when available, adds {money(f.sameDay)}.</p>
+      <p><strong>When the clock starts and stops.</strong> The delivery day counts as day 1. Your rental ends on the day you call, text or email us to ask for pickup, even if we pick up on a later day. We'll pick it up as soon as our schedule allows.</p>
+      <p>The dumpster stays our property the whole time. Don't move it, and don't let anyone else use it for a different address.</p>
 
       <h2 id="extra-days">2. Extra days</h2>
-      <p>If you keep the dumpster past your rental period, each extra day is {money(f.extraDay)}.</p>
+      <p>Each day past your rental period, up to the day you ask for pickup, is {money(f.extraDay)}.</p>
 
       <h2 id="prohibited">3. Prohibited items</h2>
-      <p>These items may not be placed in the dumpster:</p>
+      <p>These items may not go in the dumpster:</p>
       <ul class="cols">{site.prohibited.map((p) => <li>{p}</li>)}</ul>
       <p>{site.shinglesNote}</p>
-      <p>If prohibited items are found in the dumpster, you'll be charged {money(f.prohibitedItem)} plus the actual cost to dispose of them. <mark class="tbd">[To decide: will items be removed and returned, or disposed of? Will you send photos as proof?]</mark></p>
+      <p>Hazardous, toxic or flammable materials are never allowed, and the landfill can refuse a load that contains them.</p>
+      <p>If we find a prohibited item, we'll take a photo and, when we safely can, set it aside on your property for you to deal with. If it has to be hauled or disposed of separately, you'll be charged {money(f.prohibitedItem)} plus the actual cost to dispose of it, and we'll send you the photos.</p>
 
       <h2 id="weight">4. Weight and overage</h2>
-      <p>Each rental includes the weight listed above ({site.rentals[0].tonsIncluded} tons for standard rentals, {roofing.tonsIncluded} tons for the roofing rental). Weight over that amount is billed at {money(f.overweightPerTon)} per ton, prorated to the actual weight. You will receive a copy of the scale ticket.</p>
+      <p>Each rental includes the weight listed above ({site.rentals[0].tonsIncluded} tons for standard rentals, {roofing.tonsIncluded} tons for the roofing rental). Weight over that amount is billed at {money(f.overweightPerTon)} per ton, prorated to the actual weight on the landfill's scale ticket. We'll send you a copy of the ticket with the bill.</p>
 
       <h2 id="loading">5. Loading</h2>
-      <p>Don't load past the fill line. Spread the weight evenly. <mark class="tbd">[Suggested:]</mark> We may refuse to haul an overloaded or unsafe dumpster until it's corrected. <mark class="tbd">[To decide: any fee if a can must be unloaded or a second trip is needed?]</mark></p>
+      <p>Load only up to the fill line (the top edge of the dumpster) and spread heavy material evenly. Nothing may stick out over the top or sides.</p>
+      <p>If the dumpster is overloaded or unsafe to haul, we'll ask you to fix it before we take it. If we have to come back another day because of it, the {money(f.tripFee)} trip fee applies.</p>
 
-      <h2 id="placement">6. Placement and trip fee</h2>
-      <p>You're responsible for choosing a placement spot that is clear, reachable by our truck, and allowed by your HOA or city. We set boards under the dumpster to help protect driveways.</p>
-      <p>If we can't place or pick up the dumpster when we arrive (for example, the spot is blocked or unsafe), a {money(f.tripFee)} trip fee applies.</p>
-      <p><mark class="tbd">[To decide: responsibility for damage to driveways, lawns, curbs or buried lines (septic, sprinkler, utilities) when the customer chooses the spot. Attorney to advise.]</mark></p>
+      <h2 id="placement">6. Placement, permits and your property</h2>
+      <p>You choose where the dumpster goes and make sure the spot is clear, level, and reachable by our truck, which needs room to back in, plus overhead clearance from wires and branches.</p>
+      <p>You're responsible for any permission the spot needs, such as your HOA's approval or a city permit if the dumpster goes on a street, sidewalk or alley.</p>
+      <p>Before delivery, tell us where buried or hidden things are: septic tanks and lines, sprinkler heads, utility lines, and thin or new concrete. We set boards under the dumpster to help protect your driveway, but a loaded dumpster and a truck are heavy. We aren't responsible for damage to driveways, lawns, curbs or buried lines at the spot you chose, except damage caused by our own carelessness.</p>
+      <p>If we can't deliver or pick up when we arrive (for example, the spot is blocked, a vehicle is in the way, or the ground is too soft), a {money(f.tripFee)} trip fee applies.</p>
 
       <h2 id="damage">7. Damage to the dumpster</h2>
-      <p><mark class="tbd">[Suggested starting point for attorney review:]</mark> You're responsible for damage to the dumpster beyond normal wear while it's in your care. <mark class="tbd">[To decide: what counts as damage, and how it is assessed and billed.]</mark></p>
+      <p>While the dumpster is at your property, you're responsible for damage beyond normal wear and tear, such as fire, burning inside it, chemical damage, damage from overloading, or graffiti. We'll show you photos and charge the actual cost to repair or clean it.</p>
 
-      <h2 id="cancellation">8. Cancellation and changes</h2>
-      <p><mark class="tbd">[To decide: how much notice is needed to cancel or reschedule, and whether any fee applies.]</mark></p>
+      <h2 id="cancellation">8. Cancelling or changing a booking</h2>
+      <p>You can cancel or move your delivery date for free up to {cancelHours} hours before your scheduled delivery. After that, or if you cancel when our truck is already on the way, the {money(f.tripFee)} trip fee applies.</p>
 
       <h2 id="payment">9. Payment</h2>
-      <p>Online payment is not yet available. We'll confirm how to pay when we confirm your booking. Contractors may qualify for monthly billing after a few rentals. <mark class="tbd">[To decide: when payment is due, accepted methods, and when overage/extra-day charges are billed.]</mark></p>
+      <p>We take a card on file when we confirm your booking. The rental price and any delivery charges are charged on the delivery day. Extra days, weight overage and any other fees are charged after pickup, and we'll send you an itemized bill with the scale ticket first.</p>
+      <p>Contractors may qualify for monthly billing after a few rentals.</p>
 
       <h2 id="offers">10. Discounts</h2>
-      <p>Waitlist sign-ups and contractors get {money(site.offers.launchDiscount)} off their first rental. Contractors get {money(site.offers.contractorDiscount)} off each rental after their first {site.offers.contractorDiscountAfter}. <mark class="tbd">[To decide: can discounts be combined? Expiration date?]</mark></p>
+      <ul>
+        <li><strong>Launch discount:</strong> {money(o.launchDiscount)} off your first rental for waitlist sign-ups and contractors. One per customer, for a rental booked within {o.launchDiscountDays} days after we open.</li>
+        <li><strong>Contractor discount:</strong> {money(o.contractorDiscount)} off each rental after a contractor's first {o.contractorDiscountAfter}.</li>
+        <li>Only one discount applies per rental. Discounts have no cash value.</li>
+      </ul>
 
-      <h2 id="contact">11. Contact</h2>
-      <p>{site.legalName}, {site.city}, {site.state}. Phone {site.phone}. Email {site.email}.</p>
+      <h2 id="liability">11. Responsibility and limits</h2>
+      <p>You agree to use the dumpster safely and lawfully, keep children and pets away from it, and not climb into it. You're responsible for what goes into it and for any injury or damage caused by how it's loaded or used while it's at your property, except where we were at fault.</p>
+      <p>We're not responsible for delays caused by weather, road conditions, landfill closures or other things outside our control. If we're responsible for a problem with your rental, the most we owe you is the amount you paid for that rental, unless the law requires otherwise.</p>
+
+      <h2 id="law">12. Oklahoma law</h2>
+      <p>These terms are governed by Oklahoma law. Any dispute will be handled in the courts of {venue} County, Oklahoma.</p>
+
+      <h2 id="changes">13. Changes to these terms</h2>
+      <p>We may update these terms. The version posted on this page when you book is the one that applies to your rental.</p>
+
+      <h2 id="contact">14. Contact</h2>
+      <p>{site.legalName}, {site.city}, {site.state}. Phone <a href={phoneHref}>{site.phone}</a>. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </div>
   </section>
 </Base>

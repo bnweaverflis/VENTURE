@@ -53,7 +53,12 @@ export const faqs = [
     a: `<p>Choose ${site.rentals
       .filter((r) => r.id !== 'roofing')
       .map((r) => `${r.days} days (${money(r.price)})`)
-      .join(', ')}. Need more time? Extra days are ${money(f.extraDay)} per day.</p>`,
+      .join(', ')}. The delivery day counts as day 1, and the rental ends the day you ask for pickup. Need more time? Extra days are ${money(f.extraDay)} per day.</p>`,
+  },
+  {
+    topic: 'Rental length',
+    q: 'Can I cancel or change my delivery date?',
+    a: `<p>Yes, free of charge up to ${site.cancelNoticeHours} hours before delivery. After that, or once the truck is on the way, the ${money(f.tripFee)} trip fee applies.</p>`,
   },
   {
     topic: 'Delivery',
@@ -84,7 +89,7 @@ export const faqs = [
   {
     topic: 'Pricing',
     q: 'How do I pay?',
-    a: `<p>Online payment isn't set up yet. When we confirm your booking, we'll tell you how to pay. Contractors with a few rentals can switch to monthly billing.</p>`,
+    a: `<p>We take a card on file when we confirm your booking. The rental is charged on delivery day. Extra days or extra weight are charged after pickup, and we send you an itemized bill with the scale ticket first. Contractors with a few rentals can switch to monthly billing.</p>`,
   },
   {
     topic: 'Pricing',

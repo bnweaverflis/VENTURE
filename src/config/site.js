@@ -116,7 +116,10 @@ export const site = {
     launchDiscount: 50, // $ off first rental for waitlist sign-ups and contractors
     contractorDiscount: 25, // $ off each rental after a contractor's first 3
     contractorDiscountAfter: 3,
+    launchDiscountDays: 90, // launch discount must be booked within this many days after opening
   },
+  // Free cancel/reschedule up to this many hours before delivery
+  cancelNoticeHours: 24,
 
   // ---------------------------------------------------------------
   // SERVICE AREA
